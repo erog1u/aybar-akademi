@@ -280,7 +280,7 @@ export const sinavPages: LandingPage[] = [
       {
         heading: "Eğitim Bilimleri: kurucumuzla (30 soru)",
         paragraphs: [
-          "Bu bölümün dersleri birebir özel ders olarak bizzat Bahadır AYBAR tarafından yüksek akademik standartlarda verilir.",
+          "Bu bölümün dersleri birebir özel ders olarak bizzat Bahadır AYBAR tarafından verilir.",
         ],
         items: [
           { title: "Kavramlar ve kuramlar", text: "Eğitimin temel kavram ve kuramları." },
@@ -290,7 +290,7 @@ export const sinavPages: LandingPage[] = [
         ],
       },
       {
-        heading: "Aynı oturumda diğer dersler",
+        heading: "Sınavın diğer bölümleri",
         items: [
           { title: "Sözel Yetenek (15 soru)", text: "Sözcükte ve cümlede anlam, anlatım, paragrafta anlam, sözel mantık." },
           { title: "Sayısal Yetenek (15 soru)", text: "Temel matematik, grafik ve tablo okuma ve yorumlama, mantıksal muhakeme problemleri." },

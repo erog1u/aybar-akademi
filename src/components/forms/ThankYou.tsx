@@ -4,20 +4,27 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { getQuoteUrl } from "@/lib/lastQuote";
+import { getQuoteSave, getQuoteUrl } from "@/lib/lastQuote";
 
 export default function ThankYou() {
   const [quoteUrl, setQuoteUrl] = useState("");
-  useEffect(() => setQuoteUrl(getQuoteUrl()), []);
+  const [saved, setSaved] = useState(true);
+  useEffect(() => {
+    setQuoteUrl(getQuoteUrl());
+    getQuoteSave().then(setSaved);
+  }, []);
 
   return (
     <div className="bg-paper text-ink">
       <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-24">
         <CircleCheck className="h-14 w-14 text-cobalt-700" aria-hidden="true" />
-        <h1 className="mt-5 text-2xl font-extrabold text-cobalt-950 sm:text-4xl">Teşekkürler, talebiniz alındı</h1>
+        <h1 aria-live="polite" className="mt-5 text-2xl font-extrabold text-cobalt-950 sm:text-4xl">
+          {saved ? "Teşekkürler, talebiniz alındı" : "Son adım: WhatsApp mesajını gönderin"}
+        </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-          Bilgilerinizi inceleyip size telefonla ya da WhatsApp üzerinden dönüş yapacağız. Talebiniz ayrı bir sekmede
-          WhatsApp mesajı olarak da hazırlandı; açılmadıysa aşağıdaki düğmeyi kullanabilirsiniz.
+          {saved
+            ? "Bilgilerinizi inceleyip size telefonla ya da WhatsApp üzerinden dönüş yapacağız. Talebiniz ayrı bir sekmede WhatsApp mesajı olarak da hazırlandı; açılmadıysa aşağıdaki düğmeyi kullanabilirsiniz."
+            : "Form kaydı tamamlanamadı. Talebinizin bize ulaşması için hazırlanan WhatsApp mesajını gönderin ya da bizi arayın."}
         </p>
         <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <a

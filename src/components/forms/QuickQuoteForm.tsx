@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CircleAlert } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { rememberQuoteUrl } from "@/lib/lastQuote";
+import { rememberQuoteSave, rememberQuoteUrl } from "@/lib/lastQuote";
 import { BASE_PATH, getWhatsAppUrl, siteConfig } from "@/config/site";
 import { SectionHeading } from "@/components/layout/PageHero";
 import {
@@ -93,7 +93,7 @@ export default function QuickQuoteForm() {
     lastOpenedAt.current = Date.now();
     pushQuoteEvent(parentCheck.cleanValue || studentCheck.cleanValue, phoneCheck.normalized); // yalnız çerez onayı varsa
     // Talep yönetim paneline de kaydedilir; kayıt başarısız olsa da WhatsApp mesajı açılır.
-    fetch(`${BASE_PATH}/api/talep`, {
+    rememberQuoteSave(fetch(`${BASE_PATH}/api/talep`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       keepalive: true,
@@ -101,7 +101,7 @@ export default function QuickQuoteForm() {
         student: studentCheck.cleanValue, parent: parentCheck.cleanValue, level: levelCheck, district: districtCheck,
         format, lessons: lessonsCheck, phone: phoneCheck.display, smsConsent,
       }),
-    }).catch(() => {});
+    }).then((response) => response.ok, () => false));
     window.open(url, "_blank", "noopener,noreferrer");
     rememberQuoteUrl(url);
     router.push("/tesekkurler/");

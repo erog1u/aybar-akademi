@@ -3,3 +3,8 @@
 let lastUrl = "";
 export const rememberQuoteUrl = (url: string) => { lastUrl = url; };
 export const getQuoteUrl = () => lastUrl;
+
+// Panel kaydının sonucu; teşekkür sayfası kayıt olmadıysa "alındı" demesin diye.
+let saved: Promise<boolean> = Promise.resolve(true);
+export const rememberQuoteSave = (result: Promise<boolean>) => { saved = result; };
+export const getQuoteSave = () => saved;
