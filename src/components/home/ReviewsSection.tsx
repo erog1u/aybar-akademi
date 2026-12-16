@@ -88,7 +88,7 @@ export default function ReviewsSection() {
               {stats.average.toLocaleString("tr-TR")} / 5 · {stats.count} yorum
             </p>
           ) : null}
-          <p className="mt-1 text-xs text-ink-muted">Yorumlar onay beklemeden yayınlanır. Gizlenen yorumların yerinde gizlenme sebebi görünür.</p>
+          <p className="mt-1 text-xs text-ink-muted">Yorumlar, yayın kurallarına uygunluğu kontrol edildikten sonra yayınlanır; olumsuz yorumlar da yayınlanır. Gizlenen yorumların yerinde gizlenme sebebi görünür.</p>
         </div>
         <button
           type="button"
@@ -145,7 +145,6 @@ function ReviewForm({ onClose }: { onClose: () => void }) {
   const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
-  const [held, setHeld] = useState(false);
 
   const fieldClass =
     "mt-1 w-full rounded-xl border border-cobalt-900/15 bg-white px-3 text-base text-ink outline-none focus:border-cobalt-700 focus:ring-2 focus:ring-cobalt-700/20";
@@ -171,7 +170,6 @@ function ReviewForm({ onClose }: { onClose: () => void }) {
         setState("idle");
         return;
       }
-      setHeld(data.status === "held");
       setState("done");
     } catch {
       setError("Bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin.");
@@ -184,9 +182,7 @@ function ReviewForm({ onClose }: { onClose: () => void }) {
       <div className="p-6 sm:p-8">
         <h2 id="yorum-form-baslik" className="text-xl font-extrabold text-ink">Teşekkür ederiz</h2>
         <p className="mt-3 text-base text-ink-muted">
-          {held
-            ? "Yorumunuz telefon, e-posta, bağlantı ya da uygunsuz bir ifade içerdiği için kontrol amacıyla bekletiliyor."
-            : "Yorumunuz yayınlandı. Teşekkür ederiz."}
+          Yorumunuz bize ulaştı. Kontrol edildikten sonra sitede yayınlanacak.
         </p>
         <button type="button" onClick={onClose} className="mt-6 min-h-12 w-full rounded-xl bg-cobalt-700 font-extrabold text-white">
           Kapat
@@ -262,7 +258,7 @@ function ReviewForm({ onClose }: { onClose: () => void }) {
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-cobalt-700" />
         <span>
           Adımın baş harfli hâli ve yorumumun sitede yayınlanmasını kabul ediyorum.{" "}
-          <Link href="/kvkk/" className="font-bold text-crimson-700 underline">KVKK Aydınlatma Metni</Link>. Yorumlar onay beklemeden yayınlanır. Telefon, e-posta, bağlantı veya uygunsuz ifade içeren yorumlar kontrol için bekletilir; kişisel veri, hakaret veya reklam içeren yorumlar sebebi belirtilerek gizlenebilir. 18 yaşından küçükseniz yorumu veliniz göndermelidir.
+          <Link href="/kvkk/" className="font-bold text-crimson-700 underline">KVKK Aydınlatma Metni</Link>. Yorumlar kontrol edildikten sonra yayınlanır; kişisel veri, hakaret veya reklam içeren yorumlar sebebi belirtilerek gizlenebilir. 18 yaşından küçükseniz yorumu veliniz göndermelidir.
         </span>
       </label>
 

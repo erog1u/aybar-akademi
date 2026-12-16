@@ -34,19 +34,19 @@ export const sssItems: { q: string; a: string }[] = [
   },
   {
     q: "Üniversite öğrencilerine yönelik akademik dersler özel ders olarak veriliyor mu?",
-    a: "Evet. AYBARİst AKADEMİ'de Psikoloji, Sosyoloji, Felsefe, İşletme, İktisat, Siyaset Bilimi, Hukuk, İletişim gibi bölümler başta olmak üzere, birçok üniversite bölümüne ilişkin akademik dersler özel ders olarak verilmektedir. Ayrıca üniversite öğrencileri veya mezunlarına yönelik KPSS Genel Yetenek ve Genel Kültür, KPSS Eğitim Bilimleri, ALES Hazırlık, AGS Hazırlık, YDS Hazırlık, TOEFL Hazırlık, IELTS Hazırlık ile ilgili tüm dersler AYBARİst AKADEMİ tarafından verilmektedir.",
+    a: "Evet. AYBARİst AKADEMİ'de Psikoloji, Sosyoloji, Felsefe, İşletme, İktisat, Siyaset Bilimi, Hukuk, İletişim gibi bölümler başta olmak üzere, birçok üniversite bölümüne ilişkin akademik dersler özel ders olarak verilmektedir. Ayrıca üniversite öğrencileri veya mezunlarına yönelik KPSS Genel Yetenek ve Genel Kültür, MEB-AGS Hazırlık, ALES Hazırlık, YDS Hazırlık, TOEFL Hazırlık, IELTS Hazırlık ile ilgili tüm dersler AYBARİst AKADEMİ tarafından verilmektedir.",
   },
   {
     q: "Yabancı dil eğitimleri var mı?",
-    a: "Evet. AYBARİst AKADEMİ'de çocuklardan yetişkinlere kadar tüm yaş düzeylerinde ve her tür ihtiyaca yönelik 11 farklı dilde yabancı dil birebir özel dersleri verilmektedir.",
+    a: "Evet. AYBARİst AKADEMİ'de çocuklardan yetişkinlere kadar tüm yaş düzeylerinde ve her tür ihtiyaca yönelik 8 farklı dilde yabancı dil birebir özel dersleri verilmektedir.",
   },
   {
     q: "Hangi dillerde özel ders eğitimleri verilmektedir?",
-    a: "İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Arapça, Felemenkçe, Japonca, Çince, Portekizce birebir özel dersleri AYBARİst AKADEMİ tarafından verilmektedir.",
+    a: "İngilizce, Almanca, Fransızca, Rusça, İtalyanca, İspanyolca, Arapça, Çince birebir özel dersleri AYBARİst AKADEMİ tarafından verilmektedir.",
   },
   {
     q: "AYBARİst AKADEMİ'de uluslararası dil ve uluslararası kabul sınavlarına hazırlık eğitimleri var mıdır?",
-    a: "Evet. 11 farklı dilde, yurt dışında üniversite okumak ya da kabul almak isteyen öğrencilere yönelik olarak tüm uluslararası dil ve kabul sınavlarına hazırlık eğitimleri AYBARİst AKADEMİ'de özel ders olarak verilmektedir. Detayları [Eğitim Programlarımız](/egitim-programlarimiz/) bağlantısından inceleyebilir ve bizimle iletişim kurabilirsiniz.",
+    a: "Evet. 8 farklı dilde, yurt dışında üniversite okumak ya da kabul almak isteyen öğrencilere yönelik olarak tüm uluslararası dil ve kabul sınavlarına hazırlık eğitimleri AYBARİst AKADEMİ'de özel ders olarak verilmektedir. Detayları [Eğitim Programlarımız](/egitim-programlarimiz/) bağlantısından inceleyebilir ve bizimle iletişim kurabilirsiniz.",
   },
   {
     q: "AYBARİst AKADEMİ'de sanat ve spor eğitimleri var mıdır?",

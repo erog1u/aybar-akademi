@@ -22,7 +22,7 @@ const LABELS: Record<string, string> = {
   closing: "Kapanış", author: "İmza", role: "Unvan", solutionsIntro: "Çözümler başlığı", solutions: "Çözümler",
   title: "Başlık", description: "Açıklama", reachHeadline: "Erişim başlığı", reachItems: "Erişim maddeleri",
   closingParagraph: "Kapanış paragrafı", headline: "Başlık", lead: "Giriş yazısı", items: "Maddeler", subjects: "Dersler",
-  leaderNote: "Kısa not", featured: "Öne çıkar", shortTitle: "Kısa başlık", tagline: "Alt başlık", summary: "Özet",
+  leaderNote: "Kısa not", extraNote: "Ek bölüm (her satır ayrı madde)", featured: "Öne çıkar", shortTitle: "Kısa başlık", tagline: "Alt başlık", summary: "Özet",
   sections: "Bölümler", points: "Maddeler", principles: "İlkeler", principlesHeading: "İlkeler başlığı",
   pedagogicalOutcome: "Sonuç bölümü", body: "Metin", intro: "Giriş", detail: "Ayrıntı", label: "Etiket", text: "Metin",
   code: "Numara", index: "Numara", step: "Numara",
@@ -185,12 +185,12 @@ function Reviews({ call }: { call: Call }) {
       .then(load)
       .catch((e) => setError(e.message));
 
-  const STATUS: Record<string, string> = { published: "Yayında", held: "Otomatik filtrede bekliyor", hidden: "Gizlendi" };
+  const STATUS: Record<string, string> = { published: "Yayında", held: "Onayınızı bekliyor", hidden: "Gizlendi" };
 
   return (
     <div className="mt-6">
       <p className="rounded-xl bg-cobalt-50 p-3 text-sm leading-relaxed">
-        Yorumlar onay beklemeden yayınlanır ve silinemez. Bir yorumu yalnızca aşağıdaki sebeplerden biriyle gizleyebilirsiniz. Gizlenen yorumun yerinde sitede gizlenme sebebi görünür ve puanı ortalamaya katılmaya devam eder. Olumsuz bir yoruma en iyi karşılık, herkese açık bir yanıt yazmaktır.
+        Yeni yorumlar siz &quot;Yayınla&quot; demeden sitede görünmez. Olumsuz yorumları da yayınlayın; yalnız olumluları yayınlamak yanıltıcı reklam sayılabilir. Yorumlar silinemez; bir yorumu yalnızca aşağıdaki sebeplerden biriyle gizleyebilirsiniz. Gizlenen yorumun yerinde sitede gizlenme sebebi görünür ve puanı ortalamaya katılmaya devam eder. Olumsuz bir yoruma en iyi karşılık, herkese açık bir yanıt yazmaktır.
       </p>
       {error ? <p role="alert" className="mt-3 font-semibold text-crimson-700">{error}</p> : null}
       <ul className="mt-4 space-y-3">
@@ -505,7 +505,7 @@ function Summary({ call, go }: { call: Call; go: (t: Tab) => void }) {
   const max = Math.max(1, ...data.visits.daily.map((d) => d.n));
   const alerts = [
     data.requests.open ? { text: `${data.requests.open} yeni teklif talebi bekliyor`, tab: "talepler" as Tab } : null,
-    data.reviews.held ? { text: `${data.reviews.held} yorum otomatik filtrede bekliyor`, tab: "yorumlar" as Tab } : null,
+    data.reviews.held ? { text: `${data.reviews.held} yorum onayınızı bekliyor`, tab: "yorumlar" as Tab } : null,
     data.reviews.unseen ? { text: `${data.reviews.unseen} yeni yorum geldi`, tab: "yorumlar" as Tab } : null,
   ].filter(Boolean) as { text: string; tab: Tab }[];
   const Stat = ({ title, value, note }: { title: string; value: string | number; note: string }) => (

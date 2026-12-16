@@ -31,6 +31,12 @@ export const siteConfig = {
     name: "Bahadır AYBAR",
     role: "Kurucu",
   },
+  // Alt bilgide gösterilir; müşteriden gelince doldurulur, boş alan sitede görünmez.
+  company: {
+    legalName: "",
+    taxOffice: "",
+    taxNumber: "",
+  },
   agency: {
     name: "Eroğlu Solutions",
     url: "https://eroglusolutions.com",

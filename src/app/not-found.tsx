@@ -61,7 +61,7 @@ export default function NotFound() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-sm"
+            className="js-whatsapp w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-sm"
           >
             <PhoneCall className="h-4 w-4" />
             <span>WhatsApp Destek</span>

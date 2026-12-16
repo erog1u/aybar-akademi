@@ -235,3 +235,13 @@ Bahadır Bey'in WhatsApp ile gönderdiği metin. Sayfa: /sss. Metin `src/data/ss
 - Sayfanın en üstünde kurum logosu, altında slogan: "AYBARİst AKADEMİ'de geleneksel kalıplarla değil, başarısız olma olasılığını sıfırlayan yöntemlerle zirveye birlikte çıkalım" (AYBAR mavi, İst kırmızı; "başarısız olma olasılığını sıfırlayan" kalın ve kırmızı).
 - Müşterinin gönderdiği iki görsel (defterli öğrenciler) SSS sayfasında ve ana sayfa kayan görsellerinde kullanıldı: `/images/sss-universite-ogrencileri.jpg`, `/images/sss-ortaokul-ogrencileri.jpg`.
 - Ana sayfa slayt sloganları: 6. slayt SSS sloganı, 7. slayt İletişim sloganı (müşterinin kendi metinleri).
+
+## EK (16.12.2026): MEB-AGS, Özel Eğitim, yeni kayan görsel yazıları ve açılış sayfaları
+Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte uygulandı.
+- KPSS Eğitim Bilimleri kalktı; yerine "KPSS MEB-AGS Kursu (Öğretmen Adayları İçin)" geldi. Sürücülük Eğitimi silindi. Felemenkçe, Japonca, Portekizce kalktı (8 dil). 7. bölüm olarak Özel Eğitim eklendi. Metinler `src/data/site-content.json` içinde müşterinin yazdığı gibi (yalnız "Miili" -> "Millî" düzeltildi).
+- Ana sayfadaki 7 kayan görselin yazıları müşterinin metni; her yazı uygun fotoğrafla eşleştirildi.
+- Açılış sayfaları `src/data/landing/`, menü `src/data/menu.ts`. Bu sayfaların açıklama metinleri müşteriden gelmedi; sitedeki bilgiler ve sınav kurumlarının sayfalarından yazıldı, müşteri onayına sunulur.
+- Yorumlar artık kurum onayından sonra yayınlanır (ajans isteği).
+- Gizlilik Politikası ve Hizmet Şartları (`src/data/legal-ek.ts`) avukat onayı bekliyor.
+- Gelişmiş Dönüşümler (ad/telefon özeti) kodda var, KAPALI: yayımdaki Çerez Politikası form bilgisinin Google'a iletilmediğini söylüyor. Avukat metni güncellerse `NEXT_PUBLIC_ENHANCED_CONVERSIONS=on`.
+- Firma unvanı, vergi dairesi ve no gelince `src/config/site.ts` > `company` doldurulur; alt bilgide kendiliğinden görünür.

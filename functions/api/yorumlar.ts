@@ -1,4 +1,4 @@
-// GET: yayındaki ve gizlenen (sebebiyle) yorumlar + ortalama. POST: yeni yorum, filtreden geçerse hemen yayında.
+// GET: yayındaki ve gizlenen (sebebiyle) yorumlar + ortalama. POST: yeni yorum, kurum onaylayana kadar bekler.
 import { ipHash, json, type AuthEnv } from "../../server/auth";
 import { autoHoldReason, HIDE_REASONS } from "../../server/reviews";
 import { notify, type NotifyEnv } from "../../server/notify";
@@ -36,7 +36,7 @@ export const onRequestPost: PagesFunction<AuthEnv & NotifyEnv> = async ({ reques
   } catch {
     return json({ error: "Geçersiz istek." }, 400);
   }
-  if (clean(body.website, 50)) return json({ ok: true, status: "published" }); // bal tuzağı
+  if (clean(body.website, 50)) return json({ ok: true, status: "held" }); // bal tuzağı
 
   const name = clean(body.name, 60);
   const text = clean(body.text, 400);
@@ -54,14 +54,14 @@ export const onRequestPost: PagesFunction<AuthEnv & NotifyEnv> = async ({ reques
   const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE ip_hash = ?").bind(hash).first<number>("n");
   if ((count ?? 0) >= 3) return json({ error: "Bugün için yorum sınırına ulaştınız." }, 429);
 
-  const held = autoHoldReason(`${name} ${text}`);
-  const status = held ? "held" : "published";
+  const reason = autoHoldReason(`${name} ${text}`); // panelde uyarı olarak görünür
+  const status = "held";
   await env.DB.batch([
     env.DB.prepare("UPDATE reviews SET ip_hash = '' WHERE ip_hash != '' AND created_at < datetime('now', '-30 days')"),
     env.DB.prepare(
       "INSERT INTO reviews (name, role, rating, text, status, hide_reason, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?, datetime('now'), ?)",
-    ).bind(displayName(name), role, rating, text, status, held, hash),
+    ).bind(displayName(name), role, rating, text, status, reason, hash),
   ]);
-  notify(env, waitUntil, held ? "Yeni yorum (filtrede bekliyor)" : "Yeni yorum yayınlandı", `${displayName(name)} · ${role === "veli" ? "Veli" : "Öğrenci"} · ${rating}/5\n\n${text}\n\nYönetim paneli: https://aybaristakademi.com/yonetim/`);
+  notify(env, waitUntil, "Yeni yorum onay bekliyor", `${displayName(name)} · ${role === "veli" ? "Veli" : "Öğrenci"} · ${rating}/5\n\n${text}\n\nYönetim paneli: https://aybaristakademi.com/yonetim/`);
   return json({ ok: true, status }, 201);
 };

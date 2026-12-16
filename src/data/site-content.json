@@ -14,8 +14,9 @@
     "rangeItems": [
       "**Sınav Hazırlık: LGS ve YKS (TYT-AYT)** odaklı nokta atışı **koçluk** ve **birebir özel ders** programları",
       "**Okul Destek Takviyeleri:** İlkokuldan üniversiteye kadar tüm sınıflarda okul başarısını artıran özel dersler (Maarif Modeline uyumlu yeni nesil özel dersler)",
-      "**Kariyer Sınavları: KPSS ve ALES** hazırlığa yönelik özel dersler",
-      "**Yabancı Dil ve Kişisel Gelişim:** Çocuklar ve yetişkinler için yabancı dil programları, **sürücü eğitimleri**, **sanat** ile **spor** branşları ile ilgili birebir özel dersler"
+      "**Kariyer Sınavları: KPSS, MEB-AGS ve ALES** hazırlığa yönelik özel dersler",
+      "**Yabancı Dil ve Kişisel Gelişim:** Çocuklar ve yetişkinler için yabancı dil programları, **sanat** ile **spor** branşları ile ilgili birebir özel dersler",
+      "**Özel Eğitim:** Özel gereksinimli çocuklar için birebir yüz yüze ve online destek"
     ],
     "formatHeading": "Kesintisiz Eğitim: Yüz Yüze ve Online Seçeneği",
     "formatItems": [
@@ -26,37 +27,37 @@
       {
         "src": "/images/hero-one-on-one.jpg",
         "alt": "Kadın öğretmen ve kız öğrenci birebir ders çalışırken",
-        "slogan": "Eğitimde Güvenin, Başarıda Uzmanlığın Adresi"
+        "slogan": "YKS ve Koçlukla Zirveye Birebir Ulaşın"
       },
       {
-        "src": "/images/exam-strategy-notebook.jpg",
-        "alt": "Birebir ders sırasında defter üzerinde çalışan eller",
-        "slogan": "33 Yıllık Tecrübe, Birebir ve Özel Çözümler, Yüz Yüze ve Online Eğitim"
-      },
-      {
-        "src": "/images/istanbul-home-tutoring.jpg",
-        "alt": "Evde yüz yüze birebir ders",
-        "slogan": "Eğitimde Sınır Tanımıyoruz"
-      },
-      {
-        "src": "/images/programs-global-study.jpg",
-        "alt": "Birebir ders çalışan öğrenci",
-        "slogan": "Değişen Dünyaya AYBARİst'in Gücüyle Hazırlanın"
-      },
-      {
-        "src": "/images/online-interactive-lesson.jpg",
-        "alt": "Kadın öğretmenin kız öğrenciyle canlı online dersi",
-        "slogan": "Online Canlı Dersler ile Yüz Yüze Özel Ders Modellerini Bir Arada Sunuyoruz"
+        "src": "/images/sss-ortaokul-ogrencileri.jpg",
+        "alt": "Bahçede AYBARİst AKADEMİ defterleriyle gülümseyen iki ortaokul öğrencisi",
+        "slogan": "LGS'de Doğru Strateji ve Birebir Koçluk ile Kesin Başarı"
       },
       {
         "src": "/images/sss-universite-ogrencileri.jpg",
         "alt": "Ellerinde AYBARİst AKADEMİ defteri tutan iki üniversite öğrencisi",
-        "slogan": "AYBARİst AKADEMİ'de geleneksel kalıplarla değil, başarısız olma olasılığını sıfırlayan yöntemlerle zirveye birlikte çıkalım"
+        "slogan": "KPSS, MEB-AGS, ALES ve YDS'de Birebir Uzman Desteği"
       },
       {
-        "src": "/images/sss-ortaokul-ogrencileri.jpg",
-        "alt": "Bahçede AYBARİst AKADEMİ defterleriyle gülümseyen iki öğrenci",
-        "slogan": "Her öğrencimizin kendi zirvesine ulaşmasını sağlamak en büyük gurur kaynağımızdır"
+        "src": "/images/istanbul-home-tutoring.jpg",
+        "alt": "Evde öğretmeniyle birebir okul dersi çalışan öğrenci",
+        "slogan": "Maarif Modeline Tam Uyumlu Okul Takviye"
+      },
+      {
+        "src": "/images/programs-global-study.jpg",
+        "alt": "Tablet ve defterle birebir sınav çalışması yapan öğretmen ve öğrenci",
+        "slogan": "YDT, IELTS, TOEFL ve Tüm Uluslararası Sınavlarda Birebir Başarı"
+      },
+      {
+        "src": "/images/world-languages-study.jpg",
+        "alt": "Dünya küresi olan masada birebir konuşma dersi yapan iki kişi",
+        "slogan": "8 Farklı Dilde, Uzman Eğitmenlerle Birebir Konuşarak Öğren!"
+      },
+      {
+        "src": "/images/veli-ogretmen-gorusmesi.jpg",
+        "alt": "Çocuk, ailesi ve eğitimci masa başında birlikte",
+        "slogan": "Özel gereksinimli öğrencilerimiz için Uzman Kadromuzla Birebir, Sevgi Dolu Eğitim!"
       }
     ]
   },
@@ -196,18 +197,21 @@
           ]
         },
         {
-          "title": "KPSS Eğitim Bilimleri Kursu (Öğretmen Adayları İçin)",
+          "title": "KPSS MEB-AGS Kursu (Öğretmen Adayları İçin)",
           "featured": true,
-          "leaderNote": "AYBARİst AKADEMİ Kurucusu Bahadır AYBAR Liderliğinde Tüm Eğitim Bilimleri Birebir Özel Dersleri.",
-          "description": "Tüm Eğitim Bilimleri dersleri bizzat kurucumuz Bahadır AYBAR tarafından yüksek akademik standartlarda verilmektedir.",
+          "leaderNote": "AYBARİst AKADEMİ Kurucusu Bahadır AYBAR Liderliğinde",
+          "description": "MEB-AGS kapsamında yer alan \"Eğitim Bilimleri ve Türk Millî Eğitim Sistemi\" bölümündeki derslerin tümü (30 Soru) birebir özel ders olarak bizzat kurucumuz Bahadır AYBAR tarafından yüksek akademik standartlarda verilmektedir.",
           "subjects": [
-            "Eğitim Psikolojisi",
-            "Eğitimde Öğretim Yöntem ve Teknikleri",
-            "Ölçme ve Değerlendirme",
-            "Program Geliştirme",
-            "Rehberlik ve Özel Eğitim",
-            "Sınıf Yönetimi"
-          ]
+            "Eğitimin temel kavram ve kuramları",
+            "Öğretim yöntem ve teknikleri",
+            "Sınıf yönetimi",
+            "Program okuryazarlığı",
+            "Ölçme ve değerlendirme",
+            "Gelişim ve öğrenme psikolojisi",
+            "Rehberlik",
+            "Türk Millî Eğitim Sistemi ve Türkiye Yüzyılı Maarif Modeli"
+          ],
+          "extraNote": "Aynı oturumda ayrıca aşağıdaki bölümler bulunmaktadır. Aşağıdaki derslerin tümü de AYBARİst AKADEMİ bünyesinde birebir özel ders olarak verilmektedir.\nSözel Yetenek (15 soru): Sözcükte ve cümlede anlam, anlatım, paragrafta anlam ve sözel mantık.\nSayısal Yetenek (15 soru): Temel matematik, grafik ve tablo okuma/yorumlama ile mantıksal muhakeme problemleri.\nMevzuat (8 soru): T.C. Anayasası ve insan hakları, 1739 sayılı Millî Eğitim Temel Kanunu, 222 sayılı İlköğretim ve Eğitim Kanunu ve 7528 sayılı Öğretmenlik Mesleği Kanunu.\nTarih (6 soru): İslamiyet öncesi Türk tarihi, Osmanlı tarihi, Atatürk İlkeleri ve İnkılap Tarihi ile çağdaş Türk ve dünya tarihi.\nTürkiye Coğrafyası (6 soru): Türkiye'nin fiziki, beşerî ve ekonomik coğrafyası."
         },
         {
           "title": "ALES Kursu",
@@ -346,30 +350,10 @@
           ]
         },
         {
-          "title": "Felemenkçe Kursu",
-          "subjects": [
-            "CNaVT",
-            "Staatsexamen NT2"
-          ]
-        },
-        {
           "title": "Çince Kursu",
           "subjects": [
             "HSK",
             "HSKK (Speaking Test)"
-          ]
-        },
-        {
-          "title": "Japonca Kursu",
-          "subjects": [
-            "JLPT"
-          ]
-        },
-        {
-          "title": "Portekizce Kursu",
-          "subjects": [
-            "CAPLE",
-            "Celpe-Bras"
           ]
         }
       ]
@@ -400,10 +384,7 @@
             "Rusça",
             "İspanyolca",
             "İtalyanca",
-            "Çince",
-            "Hollandaca",
-            "Japonca",
-            "Portekizce"
+            "Çince"
           ]
         }
       ]
@@ -422,13 +403,21 @@
           "subjects": []
         },
         {
-          "title": "Sürücülük Eğitimi",
-          "description": "Güvenli ve profesyonel Direksiyon Dersleri",
-          "subjects": []
-        },
-        {
           "title": "Sanat Akademisi",
           "description": "Ruhunuzu besleyen Dans ve Müzik eğitimleri",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "id": "ozel-egitim",
+      "code": "07",
+      "shortTitle": "Özel Eğitim",
+      "title": "Özel Eğitim",
+      "items": [
+        {
+          "title": "Özel Eğitim Desteği",
+          "description": "Özel gereksinimli çocuklarımızın potansiyelini keşfetmek için AYBARİst AKADEMİ'de uzman kadromuzla birebir yüz yüze ve online Özel Eğitim desteği sunuyoruz. Otizmli çocuklara, Disleksi ve DEHB olanlara eğitim süreçlerinde bilimsel temelli yaklaşımlarla yanınızdayız. Bireysel gelişimi destekleyen Floortime terapisi, ABA terapisi, Ergoterapi ile Dil ve Konuşma Terapisi alanlarında çocuğunuza özel planlanan kapsamlı çözümlerle geleceğe güvenle hazırlanmasını sağlıyoruz.",
           "subjects": []
         }
       ]

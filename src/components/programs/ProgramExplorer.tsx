@@ -9,6 +9,7 @@ import {
   Languages,
   FileCheck2,
   Palette,
+  HeartHandshake,
   ArrowUpRight,
   ArrowLeft,
   ArrowRight,
@@ -16,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { programCategories, programsIntro } from "@/data/content";
+import { programHref } from "@/data/menu";
 import { getWhatsAppUrl } from "@/config/site";
 import { scrollToSection } from "@/lib/scroll";
 import { NextChapterBanner } from "@/components/motion/Primitives";
@@ -31,10 +33,22 @@ const CATEGORY_ICONS: Record<
   "dunya-dilleri": Languages,
   "ulusal-dil-sinavlari": FileCheck2,
   "yasam-beceri-sanat": Palette,
+  "ozel-egitim": HeartHandshake,
 };
 
 // Türkçe İ/ı: "ingilizce" İngilizce'yi, "MATEMATİK" Matematik'i bulsun
 const normalizeSearch = (s: string) => s.toLocaleLowerCase("tr").replace(/ı/g, "i");
+
+function DetailLink({ title, className }: { title: string; className: string }) {
+  const href = programHref(title);
+  if (!href) return null;
+  return (
+    <Link href={href} className={`flex min-h-11 items-center justify-between gap-2 text-sm font-bold transition-colors ${className}`}>
+      <span>Program sayfasını incele</span>
+      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </Link>
+  );
+}
 
 export default function ProgramExplorer() {
   const [activeCatId, setActiveCatId] = useState<string>(
@@ -142,8 +156,8 @@ export default function ProgramExplorer() {
           </div>
         </div>
 
-        {/* 6 Alan İçin Şık ve Ferah Mikro-Kart Mimarisi (PC ve Mobilde Sıfır Taşma) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 pt-1">
+        {/* Alanlar İçin Şık ve Ferah Mikro-Kart Mimarisi (PC ve Mobilde Sıfır Taşma) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3 pt-1">
           {programCategories.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.id] || BookOpen;
             const isActive = !searchQuery && cat.id === activeCategory.id;
@@ -237,11 +251,12 @@ export default function ProgramExplorer() {
                     )}
                   </div>
                   <div className="mt-5 pt-3.5 border-t border-cobalt-900/10">
+                    <DetailLink title={item.title} className="text-crimson-700 hover:text-cobalt-700" />
                     <a
                       href={getWhatsAppUrl(`Merhaba, AYBARİst AKADEMİ "${item.title}" programı hakkında bilgi almak istiyorum.`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-between w-full text-xs sm:text-sm font-bold text-cobalt-700 hover:text-crimson-600 transition-colors group"
+                      className="js-whatsapp inline-flex min-h-11 items-center justify-between w-full text-xs sm:text-sm font-bold text-cobalt-700 hover:text-crimson-600 transition-colors group"
                     >
                       <span>WhatsApp ile Bilgi Al</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -317,12 +332,33 @@ export default function ProgramExplorer() {
                     </div>
                   )}
 
+                  {item.extraNote && (
+                    <div className="mt-4 space-y-2 border-t border-white/10 pt-3 text-xs leading-relaxed text-cobalt-200 sm:text-sm">
+                      {item.extraNote.split("\n").map((line) => {
+                        const [head, ...rest] = line.split("):");
+                        return (
+                          <p key={line} className="brand-on-dark">
+                            {rest.length ? (
+                              <>
+                                <strong className="font-bold text-white">{head}):</strong>
+                                {rest.join("):")}
+                              </>
+                            ) : (
+                              <BrandText>{line}</BrandText>
+                            )}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-end gap-4">
+                    <DetailLink title={item.title} className="text-white hover:text-cobalt-200" />
                     <a
                       href={getWhatsAppUrl(`Merhaba, AYBARİst AKADEMİ "${item.title}" programı hakkında bilgi almak istiyorum.`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 active:scale-95 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-crimson transition-all whitespace-nowrap"
+                      className="js-whatsapp inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 active:scale-95 text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-crimson transition-all whitespace-nowrap"
                     >
                       <span>WhatsApp ile Bilgi Al</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -378,11 +414,12 @@ export default function ProgramExplorer() {
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-cobalt-900/10">
+                  <DetailLink title={item.title} className="text-crimson-700 hover:text-cobalt-700" />
                   <a
                     href={getWhatsAppUrl(`Merhaba, AYBARİst AKADEMİ "${item.title}" programı hakkında bilgi almak istiyorum.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-between w-full text-xs sm:text-sm font-bold text-cobalt-700 hover:text-crimson-600 transition-colors group/link"
+                    className="js-whatsapp inline-flex min-h-11 items-center justify-between w-full text-xs sm:text-sm font-bold text-cobalt-700 hover:text-crimson-600 transition-colors group/link"
                   >
                     <span>Bilgi Al</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />

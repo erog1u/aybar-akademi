@@ -3,6 +3,8 @@ export interface ProgramItem {
   leaderNote?: string;
   description?: string;
   subjects: string[];
+  /** Derslerin altındaki ek metin; her satır ayrı paragraf */
+  extraNote?: string;
   featured?: boolean;
 }
 

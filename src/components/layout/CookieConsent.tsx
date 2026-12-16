@@ -33,6 +33,32 @@ export function pushEvent(event: string) {
   (w.dataLayer = w.dataLayer || []).push({ event });
 }
 
+// Gelişmiş Dönüşümler (ad ve telefonun SHA-256 özeti Google'a gider). Yayımdaki Çerez Politikası
+// "form bilgileri bu hizmetlere iletilmez" dediği için KAPALI; avukat metni güncelleyince
+// NEXT_PUBLIC_ENHANCED_CONVERSIONS=on ile açılır ve yalnız reklam çerezi onayı olan ziyaretçide çalışır.
+const ENHANCED = process.env.NEXT_PUBLIC_ENHANCED_CONVERSIONS === "on";
+
+async function sha256(value: string) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Teklif formu gönderildi. phone: 905xxxxxxxxx */
+export async function pushQuoteEvent(name: string, phone: string) {
+  if (ENHANCED && readChoice()?.reklam) {
+    try {
+      const parts = name.trim().toLocaleLowerCase("tr").split(/\s+/);
+      const address = {
+        sha256_first_name: await sha256(parts[0]),
+        sha256_last_name: await sha256(parts[parts.length - 1]),
+        country: "TR",
+      };
+      gtag("set", "user_data", { sha256_phone_number: await sha256(`+${phone}`), address });
+    } catch {} // özetleme başarısızsa olay yine gönderilir
+  }
+  pushEvent("form_basarili");
+}
+
 export function openCookiePreferences() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }

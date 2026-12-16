@@ -66,7 +66,7 @@ export default function JsonLd() {
     itemListElement: [
       {
         "@type": "Course",
-        name: "Sınav Hazırlık Özel Ders Programları (YKS, LGS, KPSS, ALES)",
+        name: "Sınav Hazırlık Özel Ders Programları (YKS, LGS, KPSS, MEB-AGS, ALES)",
         description:
           "Kişiye özel stratejilerle eksikleri avantaja dönüştüren birebir sınav hazırlık ve koçluk programı.",
         provider: {
@@ -117,7 +117,16 @@ export default function JsonLd() {
         "@type": "Course",
         name: "Yaşam, Beceri ve Sanat Odaklı Eğitimler",
         description:
-          "Yüzme spor dersleri, direksiyon eğitimi ve dans/müzik sanat akademisi birebir programları.",
+          "Yüzme spor dersleri ve dans/müzik sanat akademisi birebir programları.",
+        provider: {
+          "@type": "EducationalOrganization",
+          name: siteConfig.name,
+        },
+      },
+      {
+        "@type": "Course",
+        name: "Özel Eğitim",
+        description: "Özel gereksinimli çocuklar için birebir yüz yüze ve online özel eğitim desteği.",
         provider: {
           "@type": "EducationalOrganization",
           name: siteConfig.name,

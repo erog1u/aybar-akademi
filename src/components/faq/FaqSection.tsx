@@ -39,7 +39,7 @@ export const FAQ_DATA: FaqItem[] = [
   {
     question: "Kurucumuz Bahadır AYBAR hangi dersleri bizzat yürütmektedir?",
     answer:
-      "AYBARİst AKADEMİ Kurucusu Bahadır AYBAR; KPSS Eğitim Bilimleri (Öğretmen Adayları) ile Üniversite düzeyinde Felsefe, Sosyoloji ve Psikoloji bölümlerinin tüm akademik derslerini ve mentorluk programlarını bizzat yüksek akademik standartlarda yürütmektedir.",
+      "AYBARİst AKADEMİ Kurucusu Bahadır AYBAR; MEB-AGS Eğitim Bilimleri ve Türk Millî Eğitim Sistemi (Öğretmen Adayları) ile Üniversite düzeyinde Felsefe, Sosyoloji ve Psikoloji bölümlerinin tüm akademik derslerini ve mentorluk programlarını bizzat yüksek akademik standartlarda yürütmektedir.",
     category: "Kurucu Mentorluğu",
   },
 ];
@@ -144,7 +144,7 @@ export default function FaqSection({
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] active:scale-[0.98] text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
+                className="js-whatsapp w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] active:scale-[0.98] text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
               >
                 <span>WhatsApp ile Danışın</span>
               </a>

@@ -3,13 +3,17 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
+import { Menu, X, Phone, ArrowUpRight, ChevronDown } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
+import { landingSlugs, programMenu } from "@/data/menu";
 import { AybarBrandLockup } from "@/components/brand/AybarCrest";
+
+const PROGRAMS = "/egitim-programlarimiz";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [programsOpen, setProgramsOpen] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
   const [hasScrolled, setHasScrolled] = useState(false);
   const backdropRef = React.useRef<HTMLDivElement>(null);
@@ -22,6 +26,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setProgramsOpen(false);
     setHeaderVisible(true);
     document.documentElement.classList.remove("header-hidden");
     accumulatedUp.current = 0;
@@ -163,6 +168,20 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!programsOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setProgramsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [programsOpen]);
+
+  // Açılış sayfaları (/yks-tyt-ayt-ozel-ders/ vb.) menüde Eğitim Programlarımız altında sayılır.
+  const isActiveItem = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname.startsWith(href) ||
+        (href === PROGRAMS && landingSlugs.includes(pathname.replaceAll("/", "")));
+
   const isHeaderShowing = mobileOpen || headerVisible;
 
   return (
@@ -196,13 +215,10 @@ export default function Navbar() {
           {/* Orta: Masaüstü Navigasyon (Her Ekran Genişliğinde Taşmayan & Ferah Mimari) */}
           <nav
             aria-label="Ana Menü"
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+            className="hidden lg:flex h-full items-center gap-0.5 xl:gap-1.5"
           >
             {siteConfig.navigation.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const isActive = isActiveItem(item.href);
 
               const compactLabels: Record<string, string> = {
                 "/egitim-programlarimiz": "Programlar",
@@ -212,12 +228,12 @@ export default function Navbar() {
               };
               const shortLabel = compactLabels[item.href];
 
-              return (
+              const link = (
                 <Link
                   key={item.href}
                   href={item.href}
                   prefetch={true}
-                  className={`px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-cobalt-600 focus-visible:outline-none ${
+                  className={`px-1.5 xl:px-3 py-1.5 xl:py-2 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-cobalt-600 focus-visible:outline-none ${
                     isActive
                       ? "bg-cobalt-700 text-white shadow-sm"
                       : "text-ink hover:text-cobalt-700 hover:bg-cobalt-50"
@@ -233,6 +249,61 @@ export default function Navbar() {
                   )}
                 </Link>
               );
+              if (item.href !== PROGRAMS) return link;
+
+              return (
+                <div
+                  key={item.href}
+                  className="flex h-full items-center"
+                  onMouseEnter={() => setProgramsOpen(true)}
+                  onMouseLeave={() => setProgramsOpen(false)}
+                >
+                  {link}
+                  <button
+                    type="button"
+                    onClick={() => setProgramsOpen((v) => !v)}
+                    aria-expanded={programsOpen}
+                    aria-controls="program-menusu"
+                    aria-label="Eğitim programları alt menüsü"
+                    className="flex h-9 w-6 items-center justify-center rounded-lg text-ink hover:text-cobalt-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600"
+                  >
+                    <ChevronDown className={`h-4 w-4 transition-transform ${programsOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    id="program-menusu"
+                    className={`absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-cobalt-900/10 bg-white shadow-xl transition-[opacity,visibility] duration-150 ${
+                      programsOpen ? "visible opacity-100" : "invisible opacity-0"
+                    }`}
+                  >
+                    <div className="mx-auto grid max-w-[1380px] grid-cols-5 gap-6 px-6 py-7 2xl:px-8">
+                      {programMenu.map((group) => (
+                        <div key={group.slug}>
+                          <Link
+                            href={`/${group.slug}/`}
+                            prefetch={false}
+                            className="block border-b-2 border-crimson-600 pb-2 text-sm font-extrabold text-cobalt-950 hover:text-crimson-700"
+                          >
+                            {group.label}
+                          </Link>
+                          <ul className="mt-2">
+                            {group.items.map((sub) => (
+                              <li key={sub.slug}>
+                                <Link
+                                  href={`/${sub.slug}/`}
+                                  prefetch={false}
+                                  className="block rounded-md py-1.5 text-sm font-semibold text-ink-muted hover:text-cobalt-700"
+                                >
+                                  {sub.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
             })}
           </nav>
 
@@ -243,7 +314,7 @@ export default function Navbar() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center justify-center bg-crimson-600 hover:bg-crimson-700 active:scale-[0.98] text-white px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-lg text-xs xl:text-sm font-bold transition-all whitespace-nowrap shadow-sm focus-visible:ring-2 focus-visible:ring-crimson-600 focus-visible:outline-none"
+              className="js-whatsapp hidden lg:inline-flex items-center justify-center bg-crimson-600 hover:bg-crimson-700 active:scale-[0.98] text-white px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-lg text-xs xl:text-sm font-bold transition-all whitespace-nowrap shadow-sm focus-visible:ring-2 focus-visible:ring-crimson-600 focus-visible:outline-none"
             >
               <span className="hidden 2xl:inline">Bilgi Al</span>
               <span className="inline 2xl:hidden">Bilgi Al</span>
@@ -254,7 +325,7 @@ export default function Navbar() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="max-[359px]:hidden lg:hidden min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-crimson-600 active:scale-95 text-white text-xs font-bold inline-flex items-center justify-center gap-1 shadow-sm touch-manipulation whitespace-nowrap shrink-0"
+              className="js-whatsapp max-[359px]:hidden lg:hidden min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-crimson-600 active:scale-95 text-white text-xs font-bold inline-flex items-center justify-center gap-1 shadow-sm touch-manipulation whitespace-nowrap shrink-0"
               aria-label="Bilgi Al"
             >
               <span>Bilgi Al</span>
@@ -350,12 +421,9 @@ export default function Navbar() {
             className="space-y-1.5"
           >
             {siteConfig.navigation.map((item, idx) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const isActive = isActiveItem(item.href);
 
-              return (
+              const link = (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -389,6 +457,40 @@ export default function Navbar() {
                   />
                 </Link>
               );
+              if (item.href !== PROGRAMS) return link;
+
+              return (
+                <div key={item.href} className="space-y-1.5">
+                  {link}
+                  <div className="ml-4 space-y-1 border-l-2 border-cobalt-900/10 pl-3">
+                    {programMenu.map((group) => (
+                      <details key={group.slug} className="group/alt">
+                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-3 text-[15px] font-bold text-cobalt-900 [&::-webkit-details-marker]:hidden">
+                          {group.label}
+                          <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open/alt:rotate-180" aria-hidden="true" />
+                        </summary>
+                        <ul className="pb-1">
+                          {[{ label: `${group.label}: Genel Bakış`, slug: group.slug }, ...group.items].map((sub) => (
+                            <li key={sub.slug}>
+                              <Link
+                                href={`/${sub.slug}/`}
+                                prefetch={false}
+                                onClick={() => {
+                                  if (pathname !== `/${sub.slug}/`) isNavigatingRef.current = true;
+                                  setMobileOpen(false);
+                                }}
+                                className="flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-ink-muted active:bg-cobalt-50"
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              );
             })}
           </nav>
         </div>
@@ -408,7 +510,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="w-full min-h-[50px] rounded-xl bg-crimson-600 hover:bg-crimson-700 active:scale-[0.98] text-white py-3.5 px-5 text-[15px] font-bold inline-flex items-center justify-center gap-2.5 shadow-crimson transition-all touch-manipulation select-none"
+            className="js-whatsapp w-full min-h-[50px] rounded-xl bg-crimson-600 hover:bg-crimson-700 active:scale-[0.98] text-white py-3.5 px-5 text-[15px] font-bold inline-flex items-center justify-center gap-2.5 shadow-crimson transition-all touch-manipulation select-none"
             aria-label="WhatsApp ile Bilgi Al Başlat"
           >
             <svg
@@ -426,7 +528,7 @@ export default function Navbar() {
           <a
             href={siteConfig.contact.phoneHref}
             onClick={() => setMobileOpen(false)}
-            className="w-full min-h-[50px] rounded-xl bg-white border border-cobalt-900/15 hover:border-cobalt-700 active:scale-[0.98] text-ink py-3.5 px-5 text-[15px] font-bold inline-flex items-center justify-center gap-2.5 transition-all touch-manipulation shadow-xs select-none"
+            className="js-telefon w-full min-h-[50px] rounded-xl bg-white border border-cobalt-900/15 hover:border-cobalt-700 active:scale-[0.98] text-ink py-3.5 px-5 text-[15px] font-bold inline-flex items-center justify-center gap-2.5 transition-all touch-manipulation shadow-xs select-none"
             aria-label={`Telefonla Hemen Ara: ${siteConfig.contact.phoneDisplay}`}
           >
             <div className="h-7 w-7 rounded-lg bg-cobalt-50 text-cobalt-700 flex items-center justify-center shrink-0">

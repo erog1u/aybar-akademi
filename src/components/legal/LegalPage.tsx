@@ -5,6 +5,8 @@ import type { LegalDoc } from "@/data/legal";
 
 const LINKS = [
   { href: "/kvkk/", label: "KVKK Aydınlatma Metni" },
+  { href: "/gizlilik-politikasi/", label: "Gizlilik Politikası" },
+  { href: "/hizmet-sartlari/", label: "Hizmet Şartları" },
   { href: "/cerez-politikasi/", label: "Çerez Politikası" },
   { href: "/ticari-elektronik-ileti-onayi/", label: "Ticari Elektronik İleti Onay Metni" },
 ];

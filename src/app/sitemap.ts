@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
+import { landingSlugs } from "@/data/menu";
 
 export const dynamic = "force-static";
 
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     },
+    ...landingSlugs.map((slug) => ({
+      url: `${baseUrl}/${slug}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/egitim-modelimiz/`,
       lastModified: now,
@@ -63,6 +70,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
+    ...["gizlilik-politikasi", "hizmet-sartlari"].map((slug) => ({
+      url: `${baseUrl}/${slug}/`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     {
       url: `${baseUrl}/cerez-politikasi/`,
       lastModified: now,

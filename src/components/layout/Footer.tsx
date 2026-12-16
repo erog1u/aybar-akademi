@@ -1,11 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import { GTM_ID, openCookiePreferences } from "@/components/layout/CookieConsent";
-import { ArrowUpRight, Phone, Mail, MapPin, Globe2 } from "lucide-react";
+import { ArrowUpRight, Phone, Mail, MapPin, Globe2, House } from "lucide-react";
 import { siteConfig, getWhatsAppUrl, assetPath } from "@/config/site";
 import { programCategories } from "@/data/content";
 import { AybarBrandLockup } from "@/components/brand/AybarCrest";
 import BrandText from "@/components/brand/BrandText";
+
+const { legalName, taxOffice, taxNumber } = siteConfig.company;
+const companyLine = [legalName, taxOffice && `${taxOffice} Vergi Dairesi`, taxNumber && `Vergi No: ${taxNumber}`].filter(Boolean).join(" · ");
 
 export default function Footer() {
   return (
@@ -25,7 +28,7 @@ export default function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white px-5 py-3 rounded-xl text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:outline-none"
+                className="js-whatsapp min-h-[44px] inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white px-5 py-3 rounded-xl text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:outline-none"
               >
                 <span>Bilgi Al</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" />
@@ -83,7 +86,7 @@ export default function Footer() {
             <div className="space-y-3">
               <a
                 href={siteConfig.contact.phoneHref}
-                className="min-h-[40px] flex items-center gap-2.5 text-[15px] font-bold text-white hover:text-cobalt-200 transition-colors"
+                className="js-telefon min-h-[40px] flex items-center gap-2.5 text-[15px] font-bold text-white hover:text-cobalt-200 transition-colors"
               >
                 <Phone className="h-4 w-4 text-crimson-500 shrink-0" />
                 <span>{siteConfig.contact.phoneDisplay}</span>
@@ -103,11 +106,15 @@ export default function Footer() {
             <div className="pt-3 border-t border-white/10 space-y-2.5 text-sm text-cobalt-200">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-crimson-500 shrink-0 mt-0.5" />
-                <span>{siteConfig.contact.locations.faceToFaceTitle}</span>
+                <span>{siteConfig.contact.address}</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <House className="h-4 w-4 text-crimson-500 shrink-0 mt-0.5" />
+                <span>Yüz yüze: {siteConfig.contact.locations.faceToFaceTitle}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Globe2 className="h-4 w-4 text-cobalt-300 shrink-0 mt-0.5" />
-                <span>{siteConfig.contact.locations.onlineTitle}</span>
+                <span>Online: {siteConfig.contact.locations.onlineTitle}</span>
               </div>
             </div>
           </div>
@@ -120,6 +127,14 @@ export default function Footer() {
             {siteConfig.founder.name} ({siteConfig.founder.role}) ·{" "}
             <Link href="/kvkk/" className="underline hover:text-white">
               KVKK
+            </Link>{" "}
+            ·{" "}
+            <Link href="/gizlilik-politikasi/" className="underline hover:text-white">
+              Gizlilik Politikası
+            </Link>{" "}
+            ·{" "}
+            <Link href="/hizmet-sartlari/" className="underline hover:text-white">
+              Hizmet Şartları
             </Link>{" "}
             ·{" "}
             <Link href="/cerez-politikasi/" className="underline hover:text-white">
@@ -137,6 +152,7 @@ export default function Footer() {
                 </button>
               </>
             ) : null}
+            {companyLine ? <p className="mt-2">{companyLine}</p> : null}
           </div>
 
           {/* Eroğlu Solutions İmzası — Masaüstünde WhatsApp butonunun tamamen solunda ve üstünde kalan korumalı alan */}

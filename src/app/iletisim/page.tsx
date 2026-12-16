@@ -43,7 +43,7 @@ export default function IletisimPage() {
           <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <a
               href={siteConfig.contact.phoneHref}
-              className="flex min-h-14 items-center gap-3 rounded-2xl border border-cobalt-900/10 bg-white p-4"
+              className="js-telefon flex min-h-14 items-center gap-3 rounded-2xl border border-cobalt-900/10 bg-white p-4"
             >
               <PhoneCall className="h-5 w-5 shrink-0 text-cobalt-700" />
               <span>
@@ -55,7 +55,7 @@ export default function IletisimPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 items-center gap-3 rounded-2xl border border-cobalt-900/10 bg-white p-4"
+              className="js-whatsapp flex min-h-14 items-center gap-3 rounded-2xl border border-cobalt-900/10 bg-white p-4"
             >
               <MessageCircle className="h-5 w-5 shrink-0 text-[#128C7E]" />
               <span>

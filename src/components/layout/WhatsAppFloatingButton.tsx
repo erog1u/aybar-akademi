@@ -43,7 +43,7 @@ export default function WhatsAppFloatingButton({
       <a
         href={siteConfig.contact.phoneHref}
         aria-label={`Telefonla ara: ${siteConfig.contact.phoneDisplay}`}
-        className="pointer-events-auto lg:hidden h-14 w-14 min-h-14 min-w-14 rounded-full bg-cobalt-700 hover:bg-cobalt-900 active:scale-95 text-white shadow-xl flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-cobalt-700 focus-visible:outline-none touch-manipulation"
+        className="js-telefon pointer-events-auto lg:hidden h-14 w-14 min-h-14 min-w-14 rounded-full bg-cobalt-700 hover:bg-cobalt-900 active:scale-95 text-white shadow-xl flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-cobalt-700 focus-visible:outline-none touch-manipulation"
       >
         <Phone className="h-6 w-6" aria-hidden="true" />
       </a>
@@ -55,7 +55,7 @@ export default function WhatsAppFloatingButton({
         aria-label="WhatsApp İletişim Hattı - Bilgi Al"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="pointer-events-auto group relative h-14 w-14 min-h-14 min-w-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] active:scale-95 text-white shadow-xl flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none touch-manipulation cursor-pointer"
+        className="js-whatsapp pointer-events-auto group relative h-14 w-14 min-h-14 min-w-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] active:scale-95 text-white shadow-xl flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none touch-manipulation cursor-pointer"
       >
         {/* Çevrim İçi Canlı Radar Sinyali */}
         <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5" aria-hidden="true">

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import React from "react";
-import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import FaqList from "@/components/faq/FaqList";
 import BrandText from "@/components/brand/BrandText";
 import { PhotoFrame } from "@/components/motion/Primitives";
 import { assetPath, getWhatsAppUrl, siteConfig, SITE_URL } from "@/config/site";
-import { sssItems, sssSlogan, plainAnswer } from "@/data/sss";
+import { sssItems, sssSlogan } from "@/data/sss";
 
 const TITLE = "Sık Sorulan Sorular";
 const DESC =
@@ -23,37 +23,9 @@ const IMAGES = [
   { src: "/images/sss-ortaokul-ogrencileri.jpg", alt: "Bahçede AYBARİst AKADEMİ defterleriyle gülümseyen iki öğrenci" },
 ];
 
-/** [metin](/adres/) işaretlerini bağlantıya çevirir, marka adını boyar. */
-function Answer({ text }: { text: string }) {
-  const parts: React.ReactNode[] = [];
-  let last = 0;
-  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
-    parts.push(<BrandText key={`t${last}`}>{text.slice(last, m.index)}</BrandText>);
-    parts.push(
-      <Link key={`l${m.index}`} href={m[2]} className="font-semibold text-cobalt-700 underline underline-offset-2 hover:text-cobalt-900">
-        {m[1]}
-      </Link>
-    );
-    last = m.index! + m[0].length;
-  }
-  parts.push(<BrandText key="end">{text.slice(last)}</BrandText>);
-  return <>{parts}</>;
-}
-
 export default function SssPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: sssItems.map((i) => ({
-      "@type": "Question",
-      name: i.q,
-      acceptedAnswer: { "@type": "Answer", text: plainAnswer(i.a) },
-    })),
-  };
-
   return (
     <div className="bg-paper text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumbs items={[{ label: "SSS", href: "/sss" }]} />
 
       <header className="border-b border-cobalt-900/10 bg-white">
@@ -83,27 +55,7 @@ export default function SssPage() {
             <PhotoFrame src={assetPath(IMAGES[0].src)} alt={IMAGES[0].alt} aspectClass="aspect-[16/9]" />
           </div>
 
-          <div className="space-y-3">
-            {sssItems.map((item, i) => (
-              <details
-                key={i}
-                className="group rounded-2xl border border-cobalt-900/10 bg-white shadow-sm open:border-cobalt-700/30 open:shadow-md"
-              >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3.5 text-left text-base font-bold leading-snug text-cobalt-950 hover:bg-cobalt-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-700 sm:px-5 sm:text-[17px] [&::-webkit-details-marker]:hidden">
-                  <span><BrandText>{item.q}</BrandText></span>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cobalt-50 text-lg font-bold text-cobalt-700 transition-transform duration-200 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <div className="px-4 pb-5 text-[15px] leading-relaxed text-ink-muted sm:px-5 sm:text-base">
-                  <Answer text={item.a} />
-                </div>
-              </details>
-            ))}
-          </div>
+          <FaqList items={sssItems} />
 
           <aside className="hidden lg:block">
             <div className="sticky top-28 space-y-5">
@@ -128,13 +80,13 @@ export default function SssPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-crimson-600 px-6 font-extrabold text-white hover:bg-crimson-700"
+              className="js-whatsapp inline-flex min-h-12 items-center justify-center rounded-xl bg-crimson-600 px-6 font-extrabold text-white hover:bg-crimson-700"
             >
               WhatsApp ile Yazın
             </a>
             <a
               href={siteConfig.contact.phoneHref}
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-cobalt-900/20 bg-white px-6 font-extrabold text-cobalt-950 hover:bg-cobalt-50"
+              className="js-telefon inline-flex min-h-12 items-center justify-center rounded-xl border border-cobalt-900/20 bg-white px-6 font-extrabold text-cobalt-950 hover:bg-cobalt-50"
             >
               {siteConfig.contact.phoneDisplay}
             </a>
