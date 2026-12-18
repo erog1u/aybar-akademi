@@ -245,3 +245,6 @@ Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte
 - Gizlilik Politikası ve Hizmet Şartları (`src/data/legal-ek.ts`) avukat onayı bekliyor.
 - Gelişmiş Dönüşümler (ad/telefon özeti) kodda var, KAPALI: yayımdaki Çerez Politikası form bilgisinin Google'a iletilmediğini söylüyor. Avukat metni güncellerse `NEXT_PUBLIC_ENHANCED_CONVERSIONS=on`.
 - Firma unvanı, vergi dairesi ve no gelince `src/config/site.ts` > `company` doldurulur; alt bilgide kendiliğinden görünür.
+
+## EK (18.12.2026)
+- Bahadır Bey'in isteğiyle Özel Eğitim sitenin her yerinden kaldırıldı (program, kayan görsel, açılış sayfası, menü, yapılandırılmış veri). /ozel-egitim/ adresi programlar sayfasına yönlenir; menü grubu "Sanat ve Spor" (/sanat-ve-spor/) oldu.

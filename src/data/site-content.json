@@ -15,8 +15,7 @@
       "**Sınav Hazırlık: LGS ve YKS (TYT-AYT)** odaklı nokta atışı **koçluk** ve **birebir özel ders** programları",
       "**Okul Destek Takviyeleri:** İlkokuldan üniversiteye kadar tüm sınıflarda okul başarısını artıran özel dersler (Maarif Modeline uyumlu yeni nesil özel dersler)",
       "**Kariyer Sınavları: KPSS, MEB-AGS ve ALES** hazırlığa yönelik özel dersler",
-      "**Yabancı Dil ve Kişisel Gelişim:** Çocuklar ve yetişkinler için yabancı dil programları, **sanat** ile **spor** branşları ile ilgili birebir özel dersler",
-      "**Özel Eğitim:** Özel gereksinimli çocuklar için birebir yüz yüze ve online destek"
+      "**Yabancı Dil ve Kişisel Gelişim:** Çocuklar ve yetişkinler için yabancı dil programları, **sanat** ile **spor** branşları ile ilgili birebir özel dersler"
     ],
     "formatHeading": "Kesintisiz Eğitim: Yüz Yüze ve Online Seçeneği",
     "formatItems": [
@@ -53,11 +52,6 @@
         "src": "/images/world-languages-study.jpg",
         "alt": "Dünya küresi olan masada birebir konuşma dersi yapan iki kişi",
         "slogan": "8 Farklı Dilde, Uzman Eğitmenlerle Birebir Konuşarak Öğren!"
-      },
-      {
-        "src": "/images/veli-ogretmen-gorusmesi.jpg",
-        "alt": "Çocuk, ailesi ve eğitimci masa başında birlikte",
-        "slogan": "Özel gereksinimli öğrencilerimiz için Uzman Kadromuzla Birebir, Sevgi Dolu Eğitim!"
       }
     ]
   },
@@ -405,19 +399,6 @@
         {
           "title": "Sanat Akademisi",
           "description": "Ruhunuzu besleyen Dans ve Müzik eğitimleri",
-          "subjects": []
-        }
-      ]
-    },
-    {
-      "id": "ozel-egitim",
-      "code": "07",
-      "shortTitle": "Özel Eğitim",
-      "title": "Özel Eğitim",
-      "items": [
-        {
-          "title": "Özel Eğitim Desteği",
-          "description": "Özel gereksinimli çocuklarımızın potansiyelini keşfetmek için AYBARİst AKADEMİ'de uzman kadromuzla birebir yüz yüze ve online Özel Eğitim desteği sunuyoruz. Otizmli çocuklara, Disleksi ve DEHB olanlara eğitim süreçlerinde bilimsel temelli yaklaşımlarla yanınızdayız. Bireysel gelişimi destekleyen Floortime terapisi, ABA terapisi, Ergoterapi ile Dil ve Konuşma Terapisi alanlarında çocuğunuza özel planlanan kapsamlı çözümlerle geleceğe güvenle hazırlanmasını sağlıyoruz.",
           "subjects": []
         }
       ]

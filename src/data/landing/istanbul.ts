@@ -263,7 +263,7 @@ export const istanbulPages: LandingPage[] = [
       { q: "Sesli ders komşuları rahatsız eder mi?", a: "Gün ve saat bunu hesaba katarak planlanır. Gerekirse uygun saat birlikte seçilir." },
       { q: "Online sanat dersi ile farkı nedir?", a: "Online derste Zoom ve kamera açısı belirleyicidir. Evde derste öğretmen elinizi ve duruşunuzu doğrudan görür." },
     ],
-    related: ["sanat-dersleri-ozel-ders", "istanbul-spor-dersleri-ozel-ders", "istanbul-ozel-ders", "ozel-egitim-sanat-spor"],
+    related: ["sanat-dersleri-ozel-ders", "istanbul-spor-dersleri-ozel-ders", "istanbul-ozel-ders", "sanat-ve-spor"],
   },
   {
     slug: "istanbul-spor-dersleri-ozel-ders",
@@ -325,7 +325,7 @@ export const istanbulPages: LandingPage[] = [
       { q: "Evde spor dersi yapılır mı?", a: "Yüzme ve tenis tesis gerektirir. Evde yalnızca kısa kuru çalışma gündeme gelebilir." },
       { q: "Online spor dersi ile farkı nedir?", a: "Online derste suda ya da kortta uygulama yoktur. Pratik için bu sayfadaki yüz yüze dersler uygundur." },
     ],
-    related: ["spor-dersleri-ozel-ders", "istanbul-sanat-dersleri-ozel-ders", "istanbul-ozel-ders", "ozel-egitim-sanat-spor"],
+    related: ["spor-dersleri-ozel-ders", "istanbul-sanat-dersleri-ozel-ders", "istanbul-ozel-ders", "sanat-ve-spor"],
   },
   {
     slug: "bakirkoy-ozel-ders",
@@ -534,16 +534,15 @@ export const istanbulPages: LandingPage[] = [
     related: ["istanbul-ozel-ders", "bakirkoy-ozel-ders", "besiktas-ozel-ders", "istanbul-sanat-dersleri-ozel-ders", "ingilizce-ozel-ders"],
   },
   {
-    slug: "ozel-egitim-sanat-spor",
-    title: "Özel Eğitim, Sanat ve Spor",
+    slug: "sanat-ve-spor",
+    title: "Sanat ve Spor Dersleri",
     description:
-      "Özel eğitim desteği, sanat dersleri ve spor dersleri tek başlıkta. Hangisinin size uygun olduğunu, yüz yüze ve online seçenekleri bu sayfadan seçin.",
-    h1: "Özel Eğitim, Sanat ve Spor",
+      "Sanat ve spor dersleri tek başlıkta: müzik, şan, enstrüman, dans, yüzme ve tenis. Yüz yüze ve online seçenekleri bu sayfadan seçin.",
+    h1: "Sanat ve Spor Dersleri",
     lead:
-      "Bu başlık altında okul dersleri dışındaki üç alan yer alır: özel eğitim desteği, sanat dersleri ve spor dersleri. Her biri kendi sayfasında anlatılır.",
+      "Bu başlık altında okul dersleri dışındaki iki alan yer alır: sanat dersleri ve spor dersleri. Her biri kendi sayfasında anlatılır.",
     image: { src: "/images/model-coaching-bridge.jpg", alt: "Eğitimci, veli ve öğrenci yol haritası başında" },
     audience: [
-      "Çocuğu için özel eğitim desteği arayan aileler",
       "Müzik, şan, piyano, keman, gitar ya da dans öğrenmek isteyenler",
       "Yüzme ya da tenis dersi arayanlar",
       "Evde mi online mı ders alacağına henüz karar vermemiş aileler",
@@ -552,7 +551,6 @@ export const istanbulPages: LandingPage[] = [
       {
         heading: "Hangi sayfaya gitmeli",
         items: [
-          { title: "Özel Eğitim", text: "Özel gereksinimli çocuklar için birebir yüz yüze ve online eğitim desteği." },
           { title: "Online Sanat Dersleri", text: "Zoom üzerinden canlı müzik, şan, piyano, keman, gitar ve dans. Tüm Türkiye." },
           { title: "Online Spor Dersleri", text: "Teknik anlatım, kondisyon ve video değerlendirme. Suda ya da kortta uygulama yoktur." },
           { title: "AYBARİst AKADEMİ", text: "Kurum, kurucu ve çalışma yaklaşımı hakkında bilgi." },
@@ -568,10 +566,10 @@ export const istanbulPages: LandingPage[] = [
       },
     ],
     process: [
-      { title: "Alan seçimi", text: "Özel eğitim, sanat ya da spor alanından biri belirlenir." },
+      { title: "Alan seçimi", text: "Sanat ya da spor alanından biri belirlenir." },
       { title: "Format", text: "Evde yüz yüze ya da Zoom ile online karar verilir." },
       { title: "Gün ve saat", text: "Uygun zamanlar alınır." },
-      { title: "İlk görüşme", text: "Öğretmen ya da destek veren kişiyle tanışılır." },
+      { title: "İlk görüşme", text: "Öğretmenle tanışılır." },
     ],
     week: [
       { when: "1. ders", what: "Seçilen alanda ilk tanışma" },
@@ -579,83 +577,15 @@ export const istanbulPages: LandingPage[] = [
       { when: "2. ders", what: "Geri bildirim ve yeni adım" },
     ],
     teachers:
-      "Sanat ve spor öğretmenlerimiz alanlarında en az 5 yıl deneyimlidir. Öğrenci ya da yeni mezun çalışmaz. Özel eğitim için eşleştirme görüşmeden sonra yapılır.",
+      "Sanat ve spor öğretmenlerimiz alanlarında en az 5 yıl deneyimlidir. Öğrenci ya da yeni mezun çalışmaz.",
     faq: [
-      { q: "Hangi sayfa bana uygun?", a: "Özel eğitim için Özel Eğitim, online sanat ya da spor için ilgili online sayfa, İstanbul'da yüz yüze için İstanbul sayfaları." },
+      { q: "Hangi sayfa bana uygun?", a: "İstanbul dışındaysanız online sanat ya da spor sayfası, İstanbul'da yüz yüze için İstanbul sayfaları." },
       { q: "Online ders için nerede olmam gerekir?", a: "Online dersler tüm Türkiye için geçerlidir. Zoom ve internet bağlantısı yeterlidir." },
       { q: "Yüz yüze ders İstanbul dışında olur mu?", a: "Hayır. Yüz yüze ders İstanbul'da yapılır. Diğer şehirler için online ders vardır." },
       { q: "Ders ne kadar sürer?", a: "Standart 90 dakikadır; okul öncesi ve ilkokulda 60 dakikadır." },
       { q: "Ücret nedir?", a: UCRET },
     ],
-    related: ["ozel-egitim", "sanat-dersleri-ozel-ders", "spor-dersleri-ozel-ders", "istanbul-sanat-dersleri-ozel-ders", "aybarist-akademi"],
-  },
-  {
-    slug: "ozel-egitim",
-    title: "Özel Eğitim Desteği",
-    description:
-      "AYBARİst AKADEMİ özel eğitim desteği: birebir yüz yüze ve online. Görüşme, veliden alınacak bilgiler, ortam, ders süresi ve rapor süreci bu sayfada.",
-    h1: "Özel Eğitim: Yüz Yüze ve Online",
-    lead:
-      "Özel gereksinimli çocuklar için birebir eğitim desteği yüz yüze ve online sunulur. Aşağıda kurumun açıklaması ve sürecin işleyişi yer alır.",
-    image: { src: "/images/veli-ogretmen-gorusmesi.jpg", alt: "Aile ve eğitimci masada görüşürken" },
-    audience: [
-      "Çocuğu için birebir eğitim desteği arayan aileler",
-      "Otizm, disleksi ya da DEHB ile ilgili eğitim desteği isteyen veliler",
-      "Evde ya da online destekten hangisinin uygun olduğunu merak eden aileler",
-      "Okul destek derslerine ek olarak destek arayan veliler",
-    ],
-    sections: [
-      {
-        heading: "Kurumun açıklaması",
-        paragraphs: [
-          "Özel gereksinimli çocuklarımızın potansiyelini keşfetmek için AYBARİst AKADEMİ'de uzman kadromuzla birebir yüz yüze ve online Özel Eğitim desteği sunuyoruz. Otizmli çocuklara, Disleksi ve DEHB olanlara eğitim süreçlerinde bilimsel temelli yaklaşımlarla yanınızdayız. Bireysel gelişimi destekleyen Floortime terapisi, ABA terapisi, Ergoterapi ile Dil ve Konuşma Terapisi alanlarında çocuğunuza özel planlanan kapsamlı çözümlerle geleceğe güvenle hazırlanmasını sağlıyoruz.",
-        ],
-      },
-      {
-        heading: "İlk görüşme",
-        paragraphs: [
-          "Telefon, WhatsApp ya da form ile ulaşırsınız. Görüşmede çocuğun yaşı, eğitim düzeyi ve ailenin ne tür bir destek aradığı konuşulur.",
-          "Veliden mevcut raporlar, okulun bildirimleri ve çocuğun günlük düzeni hakkında bilgi istenebilir. Bu bilgiler yalnız planlama içindir ve paylaşmak sizin tercihinizdir.",
-        ],
-      },
-      {
-        heading: "Ortam, süre ve rapor",
-        items: [
-          { title: "Ortam", text: "Yüz yüze destekte yer ve düzen görüşmede belirlenir. Online destekte sessiz bir oda ve ekran yeterlidir." },
-          { title: "Ders süresi", text: "Standart süre 90 dakikadır; okul öncesi ve ilkokulda 60 dakikadır. Çocuğun durumuna göre süre görüşmede konuşulur." },
-          { title: "Rapor", text: "Her dersin sonunda veliye ders sonu raporu, ayda bir performans değerlendirmesi verilir." },
-          { title: "Aile ile iletişim", text: "Veli, süreçte hangi bilgiyi ne sıklıkla almak istediğini belirtir." },
-        ],
-      },
-      {
-        heading: "Veliden istenebilecek bilgiler",
-        paragraphs: [
-          "Görüşmede çocuğun yaşı, okula gidip gitmediği, gün içindeki düzeni ve ailenin öncelikleri sorulur. Elinizde varsa okulun ya da ilgili kurumların paylaştığı raporları göstermeniz planlamada işe yarar, ancak zorunlu değildir.",
-          "Bu sayfadaki destek, okul derslerinin yerine geçmez; onlara ek olarak planlanır. Gerekirse okul destek dersi ve koçluk da ayrıca konuşulur.",
-        ],
-      },
-    ],
-    process: [
-      { title: "İletişim", text: "Telefon, WhatsApp ya da form ile başvurulur." },
-      { title: "Görüşme", text: "Çocuğun durumu ve beklentiler velinin anlattığı kadarıyla alınır." },
-      { title: "Planlama", text: "Format, gün, saat ve süre birlikte belirlenir." },
-      { title: "İlk ders", text: "Tanışma yapılır, çocuğun ortama alışması gözlenir." },
-    ],
-    week: [
-      { when: "1. ders", what: "Tanışma ve ortama alışma" },
-      { when: "Ders arası", what: "Velinin gözlem ve notları" },
-      { when: "2. ders", what: "Önceki derse dönüş ve yeni çalışma" },
-    ],
-    teachers:
-      "Eşleştirme, çocuğun ihtiyacı ve veliden alınan bilgilerle yapılır. Kimin ders vereceği ve hangi alanda çalışacağı görüşmede netleştirilir.",
-    faq: [
-      { q: "Bu destek tıbbi tanı veya tedavi yerine geçer mi?", a: "Hayır. Tanı ve tedavi için hekim ve yetkili sağlık kuruluşlarına başvurulmalıdır." },
-      { q: "Yüz yüze mi online mı olmalı?", a: "İkisi de sunulur. Çocuğun yaşı ve ev düzeni görüşmede değerlendirilir." },
-      { q: "Rapor ya da tanı belgesi göstermem gerekir mi?", a: "Zorunlu değildir. Paylaşırsanız planlamaya yardımcı olabilir." },
-      { q: "Veli derse katılabilir mi?", a: "Bu görüşmede konuşulur ve çocuğun durumuna göre belirlenir." },
-      { q: "Ücret nedir?", a: UCRET },
-    ],
-    related: ["ozel-egitim-sanat-spor", "ogrenci-koclugu", "egitim-danismanligi", "istanbul-ozel-ders", "aybarist-akademi"],
+    related: ["sanat-dersleri-ozel-ders", "spor-dersleri-ozel-ders", "istanbul-sanat-dersleri-ozel-ders", "aybarist-akademi"],
   },
   {
     slug: "sanat-dersleri-ozel-ders",
@@ -719,7 +649,7 @@ export const istanbulPages: LandingPage[] = [
       { q: "Başka şehirden ders alabilir miyim?", a: "Evet. Online dersler tüm Türkiye için geçerlidir." },
       { q: "Ücret nedir?", a: UCRET },
     ],
-    related: ["istanbul-sanat-dersleri-ozel-ders", "spor-dersleri-ozel-ders", "ozel-egitim-sanat-spor", "ingilizce-ozel-ders"],
+    related: ["istanbul-sanat-dersleri-ozel-ders", "spor-dersleri-ozel-ders", "sanat-ve-spor", "ingilizce-ozel-ders"],
   },
   {
     slug: "spor-dersleri-ozel-ders",
@@ -784,7 +714,7 @@ export const istanbulPages: LandingPage[] = [
       { q: "Tenis için kort gerekir mi?", a: "Pratik için evet. Teknik anlatım ve kondisyon çalışması kortsuz yapılır." },
       { q: "Ücret nedir?", a: UCRET },
     ],
-    related: ["istanbul-spor-dersleri-ozel-ders", "sanat-dersleri-ozel-ders", "ozel-egitim-sanat-spor", "ogrenci-koclugu"],
+    related: ["istanbul-spor-dersleri-ozel-ders", "sanat-dersleri-ozel-ders", "sanat-ve-spor", "ogrenci-koclugu"],
   },
   {
     slug: "aybarist-akademi",
@@ -855,6 +785,6 @@ export const istanbulPages: LandingPage[] = [
       { q: "Başka ilçede şubeniz var mı?", a: "Hayır. Adresimiz Bakırköy'dedir. İstanbul'un tüm ilçelerinde ders evde yapılır." },
       { q: "Ücret nedir?", a: UCRET },
     ],
-    related: ["istanbul-ozel-ders", "ogrenci-koclugu", "egitim-danismanligi", "ozel-egitim-sanat-spor", "yks-tyt-ayt-ozel-ders"],
+    related: ["istanbul-ozel-ders", "ogrenci-koclugu", "egitim-danismanligi", "sanat-ve-spor", "yks-tyt-ayt-ozel-ders"],
   },
 ];

@@ -9,7 +9,6 @@ import {
   Languages,
   FileCheck2,
   Palette,
-  HeartHandshake,
   ArrowUpRight,
   ArrowLeft,
   ArrowRight,
@@ -33,7 +32,6 @@ const CATEGORY_ICONS: Record<
   "dunya-dilleri": Languages,
   "ulusal-dil-sinavlari": FileCheck2,
   "yasam-beceri-sanat": Palette,
-  "ozel-egitim": HeartHandshake,
 };
 
 // Türkçe İ/ı: "ingilizce" İngilizce'yi, "MATEMATİK" Matematik'i bulsun

@@ -123,15 +123,6 @@ export default function JsonLd() {
           name: siteConfig.name,
         },
       },
-      {
-        "@type": "Course",
-        name: "Özel Eğitim",
-        description: "Özel gereksinimli çocuklar için birebir yüz yüze ve online özel eğitim desteği.",
-        provider: {
-          "@type": "EducationalOrganization",
-          name: siteConfig.name,
-        },
-      },
     ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
   };
 

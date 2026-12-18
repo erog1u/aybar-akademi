@@ -56,10 +56,9 @@ export const programMenu: MenuGroup[] = [
     ],
   },
   {
-    label: "Özel Eğitim, Sanat ve Spor",
-    slug: "ozel-egitim-sanat-spor",
+    label: "Sanat ve Spor",
+    slug: "sanat-ve-spor",
     items: [
-      { label: "Özel Eğitim", slug: "ozel-egitim" },
       { label: "Online Sanat Dersleri", slug: "sanat-dersleri-ozel-ders" },
       { label: "Online Spor Dersleri", slug: "spor-dersleri-ozel-ders" },
       { label: "AYBARİst AKADEMİ", slug: "aybarist-akademi" },
@@ -94,7 +93,6 @@ const TITLE_SLUGS: [RegExp, string][] = [
   [/^Çince K/, "cince-ozel-ders"],
   [/^Spor/, "spor-dersleri-ozel-ders"],
   [/^Sanat/, "sanat-dersleri-ozel-ders"],
-  [/^Özel Eğitim/, "ozel-egitim"],
 ];
 export const programHref = (title: string) => {
   const hit = TITLE_SLUGS.find(([re]) => re.test(title));
