@@ -17,6 +17,8 @@ export interface LandingPage {
   /** Öğretmen kadrosu (tek paragraf). */
   teachers?: string;
   faq?: { q: string; a: string }[];
+  /** Birbirini çağrıştıran sayfanın slug'ı; fotoğraflı kart olarak gösterilir. */
+  pair?: string;
   /** Teklif formunun hemen üstünde duran zorunlu bilgilendirme. */
   notice?: string;
   /** İlgili sayfaların slug listesi. */

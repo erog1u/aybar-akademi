@@ -727,9 +727,50 @@ export const sinavPages: LandingPage[] = [
         closing: "Çocuğunuzun bireysel öğrenme yolculuğuna en uygun akademik destek modelini birlikte değerlendirmek için bizimle iletişime geçebilirsiniz.",
       },
     ],
+    pair: "aile-danismanligi",
     // Müşterinin zorunlu tuttuğu metin; kaldırılmaz, formun üstünde kalır.
     notice:
       "AYBARİst AKADEMİ bünyesinde sunulan hizmetler okul müfredatına yönelik pedagojik takviye ve akademik öğrenci koçluğu ile sınırlıdır. Kurumumuz bünyesinde 5580 sayılı Kanun kapsamında özel eğitim ve rehabilitasyon merkezi faaliyeti yürütülmemekte; hiçbir tıbbi teşhis, tedavi, terapi, psikolojik danışma veya klinik müdahale hizmeti verilmemektedir.",
     related: ["ogrenci-koclugu", "egitim-danismanligi", "kocluk"],
+  },
+  // Bahadır Bey'in metni (21.12.2026), birebir. Yayın şartı: Aile Danışma Merkezleri Yönetmeliği (RG 07.11.2026/33423) açılış izin belgesi.
+  {
+    slug: "aile-danismanligi",
+    title: "Aile Danışmanlığı",
+    description:
+      "Ebeveynler için aile danışmanlığı: sürece uyum, etkili ebeveynlik stratejileri, stres ve kaygı yönetimi, sağlıklı aile içi iletişim.",
+    h1: "Aile Danışmanlığı",
+    lead: "Her çocuğun gelişim yolculuğu kendine özgüdür ve bu yolculukta en büyük rehber ailesidir.",
+    image: { src: "/images/veli-ogretmen-gorusmesi.jpg", alt: "Anne, baba ve çocuğun masada bir uzmanla görüşmesi" },
+    sections: [
+      {
+        heading: "Güçlü Ebeveynler, Mutlu ve Potansiyelini Keşfeden Çocuklar",
+        paragraphs: [
+          "Kurumumuz bünyesinde sunulan Aile Danışmanlığı hizmeti; ebeveynlerin karşılaştıkları zorlukları aşmalarına, çocuklarıyla sağlıklı ve sürdürülebilir iletişim kurmalarına destek olmak amacıyla Uzman Aile Danışmanları tarafından profesyonel etik ilkeler ışığında yürütülmektedir.",
+        ],
+      },
+      {
+        heading: "Farklı Öğrenme İhtiyaçlarına Özel Bütüncül Yaklaşım",
+        paragraphs: [
+          "Özellikle farklı öğrenme ihtiyaçları bulunan ve Bireyselleştirilmiş Öğrenme Programlarından yararlanan öğrencilerimizin gelişim süreçlerinde, okul-aile iş birliğinin hayati bir rol oynadığına inanıyoruz.",
+          "Alanında yetkin uzman kadromuz; farklı öğrenme stillerine sahip çocuklarımızın ailelerine yönelik sunduğu danışmanlık hizmetiyle şu alanlarda yanınızda yer alır:",
+        ],
+        items: [
+          { title: "Sürece Uyum ve Kabullenme", text: "Çocuğun bireysel özelliklerini tanıma, gelişimsel ihtiyaçlarını doğru anlama ve aile içi duygusal dengeyi koruma." },
+          { title: "Etkili Ebeveynlik Stratejileri", text: "Bireyselleştirilmiş eğitim hedeflerini ev ortamında destekleyecek pratik, bilimsel ve uygulanabilir yöntemler geliştirme." },
+          { title: "Stres ve Kaygı Yönetimi", text: "Ebeveynlerin bakım ve eğitim sürecinde yaşayabilecekleri tükenmişlik, kaygı ve belirsizlik duygularıyla başa çıkma becerilerini güçlendirme." },
+          { title: "Sağlıklı Aile İçi İletişim", text: "Kardeş ilişkileri ve eşler arası tutarlı ebeveyn tutumları oluşturarak aile sistemini bir bütün olarak destekleme." },
+        ],
+      },
+      {
+        heading: "Neden Profesyonel Aile Danışmanlığı?",
+        paragraphs: [
+          "Çocuğunuzun eğitim ve gelişim adımlarının kalıcı olabilmesi, aile ortamının bu süreci ne kadar doğru desteklediğiyle doğrudan ilişkilidir. Uzman Aile Danışmanlarımız, yargılayıcı olmayan, empatik ve çözüm odaklı yaklaşımlarıyla her ailenin kendi dinamiklerine uygun yol haritaları çizer.",
+        ],
+        closing: "Çocuğunuzun potansiyelini en üst düzeye çıkarırken kendinizi bu süreçte yalnız hissetmemek ve profesyonel rehberlik almak için uzmanlarımızla iletişime geçebilirsiniz.",
+      },
+    ],
+    pair: "bireysellestirilmis-akademik-programlar",
+    related: ["egitim-danismanligi", "ogrenci-koclugu", "kocluk"],
   },
 ];

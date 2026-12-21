@@ -9,6 +9,7 @@ import { QuoteRequestSection } from "@/components/forms/QuickQuoteForm";
 import { PhotoFrame } from "@/components/motion/Primitives";
 import { assetPath, getWhatsAppUrl, siteConfig } from "@/config/site";
 import { landingLabel, programMenu } from "@/data/menu";
+import { landingPages } from "@/data/landing";
 import type { LandingPage } from "@/data/landing/types";
 
 const WRAP = "mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10";
@@ -34,6 +35,7 @@ function PageLinks({ slugs }: { slugs: string[] }) {
 export default function LandingPageView({ page }: { page: LandingPage }) {
   const group = programMenu.find((g) => g.slug === page.slug || g.items.some((i) => i.slug === page.slug))!;
   const isGroup = group.slug === page.slug;
+  const pair = landingPages.find((p) => p.slug === page.pair);
   const crumbs = [
     { label: "Eğitim Programlarımız", href: "/egitim-programlarimiz" },
     ...(isGroup ? [] : [{ label: group.label, href: `/${group.slug}` }]),
@@ -158,6 +160,25 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
           <div className="mt-6"><FaqList items={page.faq} /></div>
         </div>
       </section> : null}
+
+      {pair ? (
+        <div className={`${WRAP} pb-10 sm:pb-14`}>
+          <Link
+            href={`/${pair.slug}/`}
+            className="group grid overflow-hidden rounded-2xl border border-cobalt-900/15 bg-white transition-colors hover:border-cobalt-700 sm:grid-cols-[2fr_3fr]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath(pair.image.src)} alt={pair.image.alt} loading="lazy" className="aspect-[16/10] h-full w-full object-cover" />
+            <span className="flex flex-col justify-center p-5 sm:p-8">
+              <span className="text-xl font-extrabold text-cobalt-950 sm:text-2xl">{landingLabel(pair.slug)}</span>
+              <span className="mt-3 leading-relaxed text-ink-muted"><BrandText>{pair.lead}</BrandText></span>
+              <span className="mt-4 inline-flex items-center gap-2 font-bold text-cobalt-700">
+                Sayfaya git <ArrowRight className="h-4 w-4 text-crimson-600" aria-hidden="true" />
+              </span>
+            </span>
+          </Link>
+        </div>
+      ) : null}
 
       {page.notice ? (
         <div className={`${WRAP} pb-6`}>

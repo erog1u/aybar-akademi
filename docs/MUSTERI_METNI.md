@@ -253,3 +253,4 @@ Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte
 - YDT ve YDS, Sınav Hazırlık ve Dünya Dilleri bölümlerinde de gösteriliyor; ikisinin açılış sayfası ve menü bağlantısı var.
 - Bahadır Bey'in metniyle "Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar" sayfası açıldı (/bireysellestirilmis-akademik-programlar/). Metin birebir; yalnız marka yazımı düzeltildi. Bu sayfaya "özel eğitim", tanı adı ya da tedavi ifadesi eklenmez.
 - Aynı sayfada teklif formunun hemen üstünde hizmet sınırı bilgilendirmesi (5580 sayılı Kanun) zorunludur, kaldırılmaz.
+- Aile Danışmanlığı sayfası `aile-danismanligi` dalında hazır, CANLIDA DEĞİL. Yayın için izin belgesi (Aile Danışma Merkezleri Yönetmeliği, RG 07.11.2026/33423) ve hizmet sınırı metninin düzeltilmesi gerekir.
