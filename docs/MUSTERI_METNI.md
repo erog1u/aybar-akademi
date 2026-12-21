@@ -253,4 +253,4 @@ Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte
 - YDT ve YDS, Sınav Hazırlık ve Dünya Dilleri bölümlerinde de gösteriliyor; ikisinin açılış sayfası ve menü bağlantısı var.
 - Bahadır Bey'in metniyle "Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar" sayfası açıldı (/bireysellestirilmis-akademik-programlar/). Metin birebir; yalnız marka yazımı düzeltildi. Bu sayfaya "özel eğitim", tanı adı ya da tedavi ifadesi eklenmez.
 - Aynı sayfada teklif formunun hemen üstünde hizmet sınırı bilgilendirmesi (5580 sayılı Kanun) zorunludur, kaldırılmaz.
-- Ana sayfa kayan alanına iki ortak yazılı sınav duyurusu eklendi (7. sınıf Türkçe 5 Ocak 2027, 9. sınıf Matematik 6 Ocak 2027); eski görseller duruyor. 9 Ocak 2027 sonunda kendiliğinden kalkar, alan eski boyutuna döner. Afişteki bozuk logo `logo-seal.png` ile değiştirildi.
+- Ana sayfa kayan alanına iki ortak yazılı sınav duyurusu eklendi (7. sınıf Türkçe 5 Ocak 2027, 9. sınıf Matematik 6 Ocak 2027); 9 Ocak 2027 sonuna kadar alanda yalnız bu ikisi döner, sonra eski görseller ve eski boyut kendiliğinden geri gelir. Afişteki bozuk logo `logo-seal.png` ile değiştirildi.

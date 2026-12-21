@@ -7,7 +7,7 @@ import { homeContent } from "@/data/content";
 
 type Slide = { src: string; alt: string; slogan?: string; poster?: { highlight: string; rest: string; detail: string } };
 
-// Bahadır Bey'in iki duyurusu (21.12.2026). 9 Ocak 2027 gecesi (İstanbul) kendiliğinden kalkar, alan eski boyutuna döner.
+// Bahadır Bey'in iki duyurusu (21.12.2026): 9 Ocak 2027 gecesine (İstanbul) kadar alanda yalnız bunlar döner, sonra eski fotoğraflar ve boyut geri gelir.
 // shortcut: 10 Ocak'tan sonra bu liste ve `poster` dalları silinebilir; silinene dek ilk boyamada bir an görünebilir.
 const POSTERS_END = Date.parse("2027-01-10T00:00:00+03:00");
 const POSTER_COMMON = {
@@ -32,7 +32,7 @@ export default function HomeSloganSlider() {
   const [index, setIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [posters, setPosters] = useState(true);
-  const slides = posters ? [...POSTERS, ...PHOTOS] : PHOTOS;
+  const slides = posters ? POSTERS : PHOTOS;
 
   useEffect(() => {
     if (Date.now() >= POSTERS_END) setPosters(false);
@@ -103,13 +103,7 @@ export default function HomeSloganSlider() {
                 </a>
               </div>
             ) : (
-              <p
-                className={`text-balance font-extrabold leading-snug tracking-tight text-white ${
-                  posters
-                    ? "flex flex-1 items-center justify-center px-6 py-5 text-center text-xl sm:text-3xl"
-                    : "px-4 py-3 pr-16 text-sm sm:pr-4 sm:text-base"
-                }`}
-              >
+              <p className="px-4 py-3 pr-16 text-balance text-sm font-extrabold leading-snug tracking-tight text-white sm:pr-4 sm:text-base">
                 <span className="brand-on-dark"><BrandText>{slide.slogan ?? ""}</BrandText></span>
               </p>
             )}
