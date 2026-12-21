@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { programCategories, programsIntro } from "@/data/content";
-import { programHref } from "@/data/menu";
+import { landingLabel, programHref } from "@/data/menu";
 import { getWhatsAppUrl } from "@/config/site";
 import { scrollToSection } from "@/lib/scroll";
 import { NextChapterBanner } from "@/components/motion/Primitives";
@@ -197,6 +197,13 @@ export default function ProgramExplorer() {
             );
           })}
         </div>
+        <Link
+          href="/bireysellestirilmis-akademik-programlar/"
+          className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-cobalt-900/10 bg-white px-4 py-3 text-sm font-extrabold text-ink shadow-sm transition-colors hover:border-crimson-300/60 hover:bg-cobalt-50"
+        >
+          <span>{landingLabel("bireysellestirilmis-akademik-programlar")}</span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-crimson-600" aria-hidden="true" />
+        </Link>
       </div>
 
       {/* Arama Sonuçları Görünümü veya Seçili Kategori */}

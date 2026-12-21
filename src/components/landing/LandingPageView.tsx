@@ -79,7 +79,7 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
 
       <section className="py-10 sm:py-14">
         <div className={`${WRAP} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
-          <div className="space-y-10 lg:col-span-7">
+          <div className={`space-y-10 ${page.audience ? "lg:col-span-7" : "lg:col-span-12"}`}>
             {page.sections.map((s) => (
               <div key={s.heading}>
                 <SectionHeading>{s.heading}</SectionHeading>
@@ -96,11 +96,12 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
                     ))}
                   </dl>
                 ) : null}
+                {s.closing ? <p className="mt-6 text-base font-bold leading-relaxed text-cobalt-950 sm:text-lg">{s.closing}</p> : null}
               </div>
             ))}
           </div>
 
-          <div className="space-y-6 lg:col-span-5">
+          {page.audience ? <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-cobalt-900/10 bg-white p-5 sm:p-7">
               <h2 className="text-xl font-extrabold text-cobalt-950">Kimler için uygun?</h2>
               <ul className="mt-4 space-y-3">
@@ -116,11 +117,11 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
               <h2 className="text-xl font-extrabold text-cobalt-950">Öğretmen kadrosu</h2>
               <p className="mt-3 leading-relaxed text-ink-muted"><BrandText>{page.teachers}</BrandText></p>
             </div>
-          </div>
+          </div> : null}
         </div>
       </section>
 
-      <section className="border-y border-cobalt-900/10 bg-white py-10 sm:py-14">
+      {page.process && page.week ? <section className="border-y border-cobalt-900/10 bg-white py-10 sm:py-14">
         <div className={`${WRAP} grid gap-10 lg:grid-cols-2 lg:gap-14`}>
           <div>
             <SectionHeading>Süreç nasıl işler?</SectionHeading>
@@ -149,14 +150,22 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
             <p className="mt-3 text-sm text-ink-muted">Örnektir. Haftalık ders sayısı ve içerik öğrenciye göre görüşmede belirlenir.</p>
           </div>
         </div>
-      </section>
+      </section> : null}
 
-      <section className="py-10 sm:py-14">
+      {page.faq ? <section className="py-10 sm:py-14">
         <div className={WRAP}>
           <SectionHeading>Sık sorulan sorular</SectionHeading>
           <div className="mt-6"><FaqList items={page.faq} /></div>
         </div>
-      </section>
+      </section> : null}
+
+      {page.notice ? (
+        <div className={`${WRAP} pb-6`}>
+          <p role="note" className="text-[11px] leading-snug text-ink-muted">
+            <BrandText>{page.notice}</BrandText>
+          </p>
+        </div>
+      ) : null}
 
       <QuoteRequestSection />
 

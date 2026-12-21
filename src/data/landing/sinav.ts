@@ -692,4 +692,44 @@ export const sinavPages: LandingPage[] = [
     ],
     related: ["kocluk", "ogrenci-koclugu", "sinav-hazirlik", "yks-tyt-ayt-ozel-ders", "lgs-ozel-ders"],
   },
+
+  // Bahadır Bey'in metni (21.12.2026), birebir. "Özel eğitim", tanı adı ya da tedavi ifadesi eklenmez.
+  {
+    slug: "bireysellestirilmis-akademik-programlar",
+    title: "Bireyselleştirilmiş Akademik Programlar",
+    description:
+      "Öğrencinin öğrenme hızına ve odaklanma ihtiyacına göre ev ortamında birebir ders desteği, akademik rehberlik ve çalışma planı.",
+    h1: "Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar",
+    lead: "Her öğrencinin öğrenme hızı, algılama biçimi ve odaklanma ihtiyaçları birbirinden farklıdır.",
+    image: { src: "/images/istanbul-home-tutoring.jpg", alt: "Evde birebir ders çalışan öğretmen ve öğrenci" },
+    sections: [
+      {
+        heading: "Bireyselleştirilmiş Öğrenme ve Akademik Koçluk",
+        paragraphs: [
+          "AYBARİst AKADEMİ olarak, tek tip eğitim kalıplarının ötesine geçiyor; farklı öğrenme ve odaklanma ihtiyaçları bulunan öğrencilerin ailelerine, deneyimli eğitimcilerle ev ortamında birebir akademik destek seçeneklerinin değerlendirilmesi konusunda rehberlik ediyoruz. Amacımız, her öğrencinin kendi potansiyelini en verimli şekilde ortaya çıkarabileceği güvenli ve destekleyici bir öğrenme deneyimi sunmaktır.",
+        ],
+      },
+      {
+        heading: "Hizmet Kapsamımız ve Yaklaşımımız",
+        items: [
+          { title: "Farklı Öğrenme İhtiyaçlarına Yönelik Birebir Ders Desteği", text: "Her çocuğun bilgiyi işleme ve odaklanma süreci kendine özgüdür. Deneyimli eğitimcilerimiz, öğrencinin dikkat süresini ve öğrenme stilini gözeterek ders anlatımlarını kişiselleştirir. Ev ortamının sunduğu güven ve konfor içinde, dikkat dağıtıcı unsurlardan uzak, tamamen öğrenciye odaklanan birebir derslerle okul müfredatına yönelik etkili konu takviyesi sağlanır." },
+          { title: "Bireysel Öğrenme Tempolarına Uygun Akademik Rehberlik", text: "Öğrenme bir yarış değil, kişisel bir yolculuktur. Öğrencinin kendi hızında ilerlemesine olanak tanıyan akademik rehberlik yaklaşımımızla; eksik konuların baskı hissedilmeden tamamlanmasını ve öğrenilen bilgilerin kalıcı hale gelmesini destekliyoruz. Süreç boyunca öğrenciye sadece ders başarısı değil, aynı zamanda özgüven ve kendi öğrenme sorumluluğunu alma bilinci kazandırılır." },
+          { title: "Öğrenme Çeşitliliğine Dayalı Birebir Akademik Programlar", text: "Görsel, işitsel veya uygulamalı öğrenme eğilimlerine göre şekillenen esnek programlarımızla öğrenme çeşitliliğini bir avantaja dönüştürüyoruz. Birebir akademik programlarımız kapsamında; sürdürülebilir çalışma alışkanlıkları kazanma, etkili ders planlama ve zaman yönetimi becerileri üzerine çalışılarak öğrencinin hem bugünkü okul hayatında hem de gelecekteki akademik hedeflerinde sağlam adımlarla ilerlemesi hedeflenir." },
+        ],
+      },
+      {
+        heading: "Neden Ev Ortamında Birebir Destek?",
+        items: [
+          { title: "Kişiye Özel Odaklanma", text: "Öğrencinin anlık ihtiyaçlarına ve enerji düzeyine göre esneyebilen ders akışı." },
+          { title: "Güvenli Öğrenme Alanı", text: "Öğrencinin kendini en rahat hissettiği ev ortamında, kaygıdan uzak verimli çalışma imkânı." },
+          { title: "Bütüncül Gelişim", text: "Sadece sınav veya not odaklı değil; planlama, organizasyon ve öz disiplin becerilerini geliştiren koçluk yaklaşımı." },
+        ],
+        closing: "Çocuğunuzun bireysel öğrenme yolculuğuna en uygun akademik destek modelini birlikte değerlendirmek için bizimle iletişime geçebilirsiniz.",
+      },
+    ],
+    // Müşterinin zorunlu tuttuğu metin; kaldırılmaz, formun üstünde kalır.
+    notice:
+      "AYBARİst AKADEMİ bünyesinde sunulan hizmetler okul müfredatına yönelik pedagojik takviye ve akademik öğrenci koçluğu ile sınırlıdır. Kurumumuz bünyesinde 5580 sayılı Kanun kapsamında özel eğitim ve rehabilitasyon merkezi faaliyeti yürütülmemekte; hiçbir tıbbi teşhis, tedavi, terapi, psikolojik danışma veya klinik müdahale hizmeti verilmemektedir.",
+    related: ["ogrenci-koclugu", "egitim-danismanligi", "kocluk"],
+  },
 ];

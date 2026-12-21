@@ -76,6 +76,11 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/bireysellestirilmis-akademik-programlar/" className="inline-flex items-center py-2 text-[14.5px] text-cobalt-200 hover:text-white transition-colors">
+                  Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar
+                </Link>
+              </li>
             </ul>
           </div>
 

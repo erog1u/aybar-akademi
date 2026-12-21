@@ -44,6 +44,7 @@ export const programMenu: MenuGroup[] = [
     items: [
       { label: "Öğrenci Koçluğu", slug: "ogrenci-koclugu" },
       { label: "Eğitim Danışmanlığı", slug: "egitim-danismanligi" },
+      { label: "Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar", slug: "bireysellestirilmis-akademik-programlar" },
     ],
   },
   {

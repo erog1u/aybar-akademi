@@ -248,3 +248,8 @@ Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte
 
 ## EK (18.12.2026)
 - Bahadır Bey'in isteğiyle Özel Eğitim sitenin her yerinden kaldırıldı (program, kayan görsel, açılış sayfası, menü, yapılandırılmış veri). /ozel-egitim/ adresi programlar sayfasına yönlenir; menü grubu "Sanat ve Spor" (/sanat-ve-spor/) oldu.
+
+## EK (21.12.2026)
+- YDT ve YDS, Sınav Hazırlık ve Dünya Dilleri bölümlerinde de gösteriliyor; ikisinin açılış sayfası ve menü bağlantısı var.
+- Bahadır Bey'in metniyle "Bireyselleştirilmiş Öğrenmeye Dayalı Akademik Programlar" sayfası açıldı (/bireysellestirilmis-akademik-programlar/). Metin birebir; yalnız marka yazımı düzeltildi. Bu sayfaya "özel eğitim", tanı adı ya da tedavi ifadesi eklenmez.
+- Aynı sayfada teklif formunun hemen üstünde hizmet sınırı bilgilendirmesi (5580 sayılı Kanun) zorunludur, kaldırılmaz.
