@@ -31,6 +31,11 @@ export const siteImages: Record<keyof typeof data.images, SiteImage> = data.imag
 export const founderMessage = data.founderMessage;
 export const aboutContent = data.aboutContent;
 export const programsIntro = data.programsIntro;
-export const programCategories: ProgramCategory[] = data.programCategories;
+// YDT ve YDS kendi bölümünün yanında Sınav Hazırlık ve Dünya Dilleri'nde de görünür (müşteri isteği, 18.12.2026).
+const rawCategories: ProgramCategory[] = data.programCategories;
+const nationalExams = rawCategories.find((c) => c.id === "ulusal-dil-sinavlari")?.items ?? [];
+export const programCategories: ProgramCategory[] = rawCategories.map((c) =>
+  c.id === "sinav-hazirlik" || c.id === "dunya-dilleri" ? { ...c, items: [...c.items, ...nationalExams] } : c
+);
 export const educationModelContent = data.educationModelContent;
 export const whyDifferentContent = data.whyDifferentContent;

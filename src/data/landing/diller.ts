@@ -39,6 +39,13 @@ export const dilPages: LandingPage[] = [
           { title: "Çince", text: "HSK ve konuşma sınavı HSKK." },
         ],
       },
+      {
+        heading: "Türkiye'deki ulusal dil sınavları",
+        items: [
+          { title: "YDT", text: "Üniversiteye dil puanıyla girecekler için: İngilizce, Almanca, Fransızca, Rusça ve Arapça." },
+          { title: "YDS", text: "İngilizce, Almanca, Fransızca, Arapça, Rusça, İspanyolca, İtalyanca ve Çince." },
+        ],
+      },
     ],
     process: [
       { title: "Hedef görüşmesi", text: "Telefon, WhatsApp ya da form ile dilinizi ve amacınızı iletirsiniz." },

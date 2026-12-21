@@ -5,7 +5,7 @@ export const sinavPages: LandingPage[] = [
     slug: "sinav-hazirlik",
     title: "Sınav Hazırlık Özel Ders Programları",
     description:
-      "YKS, LGS, KPSS, MEB-AGS ve ALES için birebir sınav hazırlık dersleri. Hangi sınavın kime uygun olduğunu ve derslerin nasıl planlandığını okuyun.",
+      "YKS, LGS, KPSS, MEB-AGS, ALES, YDT ve YDS için birebir sınav hazırlık dersleri. Hangi sınavın kime uygun olduğunu bu sayfada okuyun.",
     h1: "Sınav Hazırlık Özel Ders: İstanbul ve Online",
     lead: "Sınav hazırlık dersleri birebir yapılır. Aşağıdaki sınavlardan hedefinize uyanı seçin, ders planı o sınavın yapısına göre kurulur.",
     image: { src: "/images/vip-mentorship.jpg", alt: "Kütüphanede öğretmen ve öğrenci birebir ders çalışırken" },
@@ -25,6 +25,8 @@ export const sinavPages: LandingPage[] = [
           { title: "KPSS", text: "Kamu kurumlarında çalışmak isteyen adaylar içindir; bu sayfadaki KPSS dersi Genel Yetenek ve Genel Kültür'ü kapsar." },
           { title: "MEB-AGS", text: "MEB'in öğretmen istihdamı kapsamında ÖSYM'nin uyguladığı sınavdır; öğretmen adaylarına yöneliktir." },
           { title: "ALES", text: "Akademik personel ve lisansüstü eğitime başvuracak adaylar içindir." },
+          { title: "YDT", text: "YKS'nin üçüncü oturumu olan Yabancı Dil Testi. İngilizce, Almanca, Fransızca, Rusça ve Arapça için ders verilir." },
+          { title: "YDS", text: "ÖSYM'nin yabancı dil sınavıdır. İngilizce, Almanca, Fransızca, Arapça, Rusça, İspanyolca, İtalyanca ve Çince için ders verilir." },
         ],
       },
       {

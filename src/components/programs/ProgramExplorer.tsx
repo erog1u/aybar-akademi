@@ -108,7 +108,7 @@ export default function ProgramExplorer() {
               item.subjects.some((s) => normalizeSearch(s).includes(normalizedQuery))
           )
           .map((item) => ({ ...item, categoryTitle: cat.shortTitle }))
-      )
+      ).filter((item, i, all) => all.findIndex((x) => x.title === item.title) === i) // YDT/YDS birden çok bölümde
     : null;
 
   return (
@@ -155,7 +155,7 @@ export default function ProgramExplorer() {
         </div>
 
         {/* Alanlar İçin Şık ve Ferah Mikro-Kart Mimarisi (PC ve Mobilde Sıfır Taşma) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 pt-1">
           {programCategories.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.id] || BookOpen;
             const isActive = !searchQuery && cat.id === activeCategory.id;
