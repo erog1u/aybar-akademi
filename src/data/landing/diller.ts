@@ -83,6 +83,8 @@ export const dilPages: LandingPage[] = [
       },
     ],
     related: [
+      "ydt-ozel-ders",
+      "yds-ozel-ders",
       "ingilizce-ozel-ders",
       "almanca-ozel-ders",
       "fransizca-ozel-ders",

@@ -16,6 +16,8 @@ export const programMenu: MenuGroup[] = [
       { label: "KPSS", slug: "kpss-ozel-ders" },
       { label: "MEB-AGS", slug: "meb-ags-ozel-ders" },
       { label: "ALES", slug: "ales-ozel-ders" },
+      { label: "YDT", slug: "ydt-ozel-ders" },
+      { label: "YDS", slug: "yds-ozel-ders" },
     ],
   },
   {
@@ -32,6 +34,8 @@ export const programMenu: MenuGroup[] = [
       { label: "İspanyolca", slug: "ispanyolca-ozel-ders" },
       { label: "Arapça", slug: "arapca-ozel-ders" },
       { label: "Çince", slug: "cince-ozel-ders" },
+      { label: "YDT", slug: "ydt-ozel-ders" },
+      { label: "YDS", slug: "yds-ozel-ders" },
     ],
   },
   {
@@ -66,7 +70,8 @@ export const programMenu: MenuGroup[] = [
   },
 ];
 
-export const landingSlugs = programMenu.flatMap((g) => [g.slug, ...g.items.map((i) => i.slug)]);
+// YDT ve YDS iki grupta da yer alır; adres listesi tekildir.
+export const landingSlugs = [...new Set(programMenu.flatMap((g) => [g.slug, ...g.items.map((i) => i.slug)]))];
 export const landingLabel = (slug: string) => {
   for (const g of programMenu) {
     if (g.slug === slug) return g.label;
@@ -83,6 +88,8 @@ const TITLE_SLUGS: [RegExp, string][] = [
   [/AGS/, "meb-ags-ozel-ders"],
   [/KPSS/, "kpss-ozel-ders"],
   [/ALES/, "ales-ozel-ders"],
+  [/^YDT/, "ydt-ozel-ders"],
+  [/^YDS/, "yds-ozel-ders"],
   [/^İngilizce K/, "ingilizce-ozel-ders"],
   [/^Almanca K/, "almanca-ozel-ders"],
   [/^Fransızca K/, "fransizca-ozel-ders"],

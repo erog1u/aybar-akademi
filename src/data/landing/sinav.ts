@@ -56,7 +56,7 @@ export const sinavPages: LandingPage[] = [
       { q: "Ücret nasıl belirlenir?", a: "Ücret; ders, format ve programa göre belirlenir, form ya da telefonla teklif alabilirsiniz." },
       { q: "Yüz yüze dersler nerede yapılır?", a: "İstanbul'un tüm ilçelerinde öğrencinin evinde yapılır. Online dersler tüm Türkiye için Zoom üzerinden yapılır." },
     ],
-    related: ["yks-tyt-ayt-ozel-ders", "lgs-ozel-ders", "kpss-ozel-ders", "meb-ags-ozel-ders", "ales-ozel-ders"],
+    related: ["yks-tyt-ayt-ozel-ders", "lgs-ozel-ders", "kpss-ozel-ders", "meb-ags-ozel-ders", "ales-ozel-ders", "ydt-ozel-ders", "yds-ozel-ders"],
   },
 
   {
@@ -123,7 +123,7 @@ export const sinavPages: LandingPage[] = [
       { q: "Yüz yüze ders İstanbul'un hangi ilçelerinde var?", a: "Tüm ilçelerinde, öğrencinin evinde." },
       { q: "Ücret nasıl belirlenir?", a: "Ücret; ders, format ve programa göre belirlenir. Form ya da telefonla teklif alabilirsiniz." },
     ],
-    related: ["sinav-hazirlik", "ogrenci-koclugu", "egitim-danismanligi", "lgs-ozel-ders", "istanbul-ozel-ders"],
+    related: ["sinav-hazirlik", "ydt-ozel-ders", "ogrenci-koclugu", "egitim-danismanligi", "lgs-ozel-ders", "istanbul-ozel-ders"],
   },
 
   {
@@ -388,6 +388,131 @@ export const sinavPages: LandingPage[] = [
       { q: "Ücret nasıl belirlenir?", a: "Ücret; ders, format ve programa göre belirlenir, form ya da telefonla teklif alabilirsiniz." },
     ],
     related: ["istanbul-ales-ozel-ders", "kpss-ozel-ders", "meb-ags-ozel-ders", "sinav-hazirlik", "ogrenci-koclugu"],
+  },
+
+  {
+    slug: "ydt-ozel-ders",
+    title: "YDT Özel Ders: YKS Yabancı Dil Testi",
+    description:
+      "YDT için birebir özel ders: İngilizce, Almanca, Fransızca, Rusça ve Arapça. İstanbul'da evde yüz yüze ya da Zoom ile canlı online.",
+    h1: "YDT Özel Ders: İstanbul ve Online",
+    lead: "Üniversiteye DİL puanıyla girecek adaylar için YDT derslerini birebir veriyoruz. Beş dilden biri seçilir: İngilizce, Almanca, Fransızca, Rusça ya da Arapça.",
+    image: { src: "/images/programs-global-study.jpg", alt: "Kadın öğretmen ve öğrenci tablet ve defterle çalışırken" },
+    audience: [
+      "DİL puanıyla lisans programı tercih edecek 12. sınıf öğrencileri",
+      "Yabancı dil bölümlerini hedefleyen mezunlar",
+      "Dil alanını seçmiş 11. sınıf öğrencileri",
+      "Paragraf ve kelime sorularında süre yetiştiremeyen adaylar",
+    ],
+    sections: [
+      {
+        heading: "Sınavın yapısı (ÖSYM 2026 kılavuzuna göre)",
+        paragraphs: [
+          "YDT, YKS'nin üçüncü oturumudur. Tek testte 80 soru vardır ve süre 120 dakikadır. Aday, başvuruda seçtiği dilin soru kitapçığını alır.",
+          "DİL puanında TYT'nin ağırlığı yüzde 40, YDT'nin ağırlığı yüzde 60'tır. TYT puanı hesaplanmayan adayın DİL puanı da hesaplanmaz. Bu yüzden YDT'ye çalışırken TYT'yi bırakmamak gerekir.",
+          "Sınav yapısını ÖSYM her yıl yayımladığı kılavuzla belirler. Yeni kılavuz çıktığında ders planı buna göre gözden geçirilir.",
+        ],
+      },
+      {
+        heading: "Ders verilen diller",
+        items: [
+          { title: "İngilizce", text: "Dil bilgisi, kelime ve okuma çalışması." },
+          { title: "Almanca ve Fransızca", text: "Okulda alınan dil düzeyine göre başlangıç noktası belirlenir." },
+          { title: "Rusça ve Arapça", text: "Farklı alfabe nedeniyle okuma hızı ayrıca çalışılır." },
+        ],
+      },
+      {
+        heading: "Süre kullanımı",
+        paragraphs: [
+          "80 soru için 120 dakika, soru başına ortalama bir buçuk dakika demektir. Kısa sorularda kazanılan süre uzun metinlere kalır. Denemelerde hangi soru türünün ne kadar sürdüğü not edilir.",
+        ],
+      },
+    ],
+    process: [
+      { title: "Dil ve hedef", text: "Sınava gireceğiniz dil, hedef bölüm ve ders günleri konuşulur." },
+      { title: "Öğretmen", text: "Seçtiğiniz dilde en az 5 yıl deneyimli öğretmen belirlenir." },
+      { title: "İlk ders", text: "Tanışma ve öğrenme stili analizi yapılır, eksik konular çıkarılır." },
+      { title: "Takip", text: "Ders sonunda rapor hazırlanır, hata defteri güncellenir, ayda bir performans değerlendirmesi yapılır." },
+    ],
+    week: [
+      { when: "1. ders", what: "Dil bilgisi konusu ve soru çözümü" },
+      { when: "Ders arası", what: "Kelime listesi ve hata defteri" },
+      { when: "2. ders", what: "Okuma parçası ve paragraf soruları" },
+      { when: "Hafta sonu", what: "120 dakikalık deneme ve yanlışların incelenmesi" },
+    ],
+    teachers:
+      "YDT derslerini, kendi dilinde en az 5 yıl deneyimli öğretmenler verir. Öğrenci ya da yeni mezun öğretmen çalışmaz. Dersler birebirdir.",
+    faq: [
+      { q: "YDT'ye giren aday TYT'ye de girmek zorunda mı?", a: "Evet. TYT puanı hesaplanmayan adayın DİL puanı da hesaplanmaz." },
+      { q: "YDT ile YDS aynı sınav mı?", a: "Hayır. YDT üniversiteye giriş sınavı YKS'nin bir oturumudur. YDS ise yabancı dil düzeyini ölçen ayrı bir sınavdır." },
+      { q: "TYT için de ders alabilir miyim?", a: "Evet. TYT dersleri YKS programında verilir, iki program birlikte planlanabilir." },
+      { q: "Dersler nerede yapılır?", a: "İstanbul'un tüm ilçelerinde öğrencinin evinde yüz yüze, Türkiye genelinde Zoom üzerinden canlı." },
+      { q: "Ders süresi ne kadar?", a: "Standart ders 90 dakikadır." },
+      { q: "Ücret nasıl belirlenir?", a: "Ücret; ders, format ve programa göre belirlenir, form ya da telefonla teklif alabilirsiniz." },
+    ],
+    related: ["yds-ozel-ders", "yks-tyt-ayt-ozel-ders", "ingilizce-ozel-ders", "dunya-dilleri", "ogrenci-koclugu"],
+  },
+
+  {
+    slug: "yds-ozel-ders",
+    title: "YDS Özel Ders: Sekiz Dilde Hazırlık",
+    description:
+      "YDS için birebir özel ders: İngilizce, Almanca, Fransızca, Arapça, Rusça, İspanyolca, İtalyanca ve Çince. İstanbul'da yüz yüze ya da online.",
+    h1: "YDS Özel Ders: İstanbul ve Online",
+    lead: "YDS derslerini sekiz dilde birebir veriyoruz. Akademik kadro, lisansüstü başvuru ya da kurumdaki dil puanı için hazırlanıyorsanız plan, gireceğiniz dilin sınav biçimine göre kurulur.",
+    image: { src: "/images/sss-universite-ogrencileri.jpg", alt: "Kütüphanede defterleriyle duran iki üniversite öğrencisi" },
+    audience: [
+      "Lisansüstü başvurusunda dil puanı istenen adaylar",
+      "Akademik kariyer planlayanlar",
+      "Yabancı dil tazminatı için sınava girecek kamu çalışanları",
+      "Daha önce sınava girmiş, puanını yükseltmek isteyenler",
+    ],
+    sections: [
+      {
+        heading: "Sınavın yapısı (ÖSYM 2026 kılavuzuna göre)",
+        paragraphs: [
+          "İngilizce, Almanca, Fransızca, Arapça, Rusça, İspanyolca ve İtalyanca için sınav 80 çoktan seçmeli sorudan oluşur. Sorular sözcük bilgisi, dil bilgisi, çeviri ve okuduğunu anlama alanlarındadır. 2026 YDS oturumlarında süre 180 dakikadır.",
+          "Çince sınavı farklıdır. Test yerine yazılı çeviri yapılır: dört metin Çinceden Türkçeye, dört metin Türkçeden Çinceye çevrilir.",
+        ],
+      },
+      {
+        heading: "Dillere göre uygulama",
+        items: [
+          { title: "İngilizce, Almanca, Fransızca, Arapça, Rusça", text: "2026'da YDS'nin iki döneminde de yer aldı. Bir dönemde yalnız bir dilden sınava girilebilir." },
+          { title: "İspanyolca ve İtalyanca", text: "ÖSYM'nin e-Sınav binalarında elektronik ortamda yapılır (e-YDS). Tarihi ÖSYM takviminde ayrıca duyurulur." },
+          { title: "Çince", text: "2026'da YDS'nin ilk döneminde, çeviri sınavı olarak yer aldı." },
+        ],
+      },
+      {
+        heading: "Puanın geçerliliği",
+        paragraphs: [
+          "Geçerlilik süresini puanı isteyen kurumun kendi mevzuatı belirler. Yabancı dil tazminatında puan, sınav tarihinden itibaren beş yıl geçerlidir. Başvuracağınız kurumun istediği en düşük puanı ve süreyi ilanından kontrol edin.",
+        ],
+      },
+    ],
+    process: [
+      { title: "Hedef puan", text: "Başvuracağınız kurumun istediği dil ve puan konuşulur." },
+      { title: "Öğretmen", text: "Seçtiğiniz dilde en az 5 yıl deneyimli öğretmen belirlenir." },
+      { title: "İlk ders", text: "Tanışma ve öğrenme stili analizi yapılır, zayıf soru türleri çıkarılır." },
+      { title: "Takip", text: "Deneme sonuçlarına göre hata defteri güncellenir, ders sonu raporu hazırlanır." },
+    ],
+    week: [
+      { when: "1. ders", what: "Dil bilgisi ve sözcük soruları" },
+      { when: "Ders arası", what: "Kelime tekrarı ve kısa okuma metni" },
+      { when: "2. ders", what: "Çeviri ve okuduğunu anlama" },
+      { when: "Hafta sonu", what: "Süre tutularak deneme ve yanlışların incelenmesi" },
+    ],
+    teachers:
+      "YDS derslerini, kendi dilinde en az 5 yıl deneyimli öğretmenler verir. Öğretmen yalnız sizinle ilgilenir; ders öncesi kısa materyal gönderir.",
+    faq: [
+      { q: "YDS ile e-YDS arasında ne fark var?", a: "e-YDS, YDS'nin bilgisayar başında yapılan biçimidir. Kâğıt üzerindeki YDS sınav merkezlerinde, e-YDS ÖSYM'nin e-Sınav binalarında uygulanır." },
+      { q: "Aynı dönemde iki dilden sınava girebilir miyim?", a: "Hayır. ÖSYM kılavuzuna göre bir dönemde yalnız bir yabancı dilden girilebilir." },
+      { q: "YDS puanı kaç yıl geçerli?", a: "Süreyi puanı isteyen kurum belirler. Yabancı dil tazminatında beş yıldır." },
+      { q: "Çalışıyorum, ders saatleri ayarlanır mı?", a: "Gün ve saat, uygunluğunuza göre belirlenir." },
+      { q: "Dersler nerede yapılır?", a: "Online dersler Zoom üzerinden canlı yapılır. İstanbul'un tüm ilçelerinde evde yüz yüze ders de alabilirsiniz." },
+      { q: "Ücret nasıl belirlenir?", a: "Ücret; ders, format ve programa göre belirlenir, form ya da telefonla teklif alabilirsiniz." },
+    ],
+    related: ["ydt-ozel-ders", "ales-ozel-ders", "ingilizce-ozel-ders", "ielts-toefl-hazirlik", "dunya-dilleri"],
   },
 
   {
