@@ -5,16 +5,26 @@ import { assetPath } from "@/config/site";
 import BrandText from "@/components/brand/BrandText";
 import { homeContent } from "@/data/content";
 
-type Slide = { src: string; alt: string; slogan?: string; poster?: { highlight: string; rest: string; detail: string } };
+type Slide = { src: string; alt: string; slogan?: string; poster?: { lead?: string; highlight: string; rest: string; detail: string } };
 
 // Bahadır Bey'in iki duyurusu (21.12.2026): 9 Ocak 2027 gecesine (İstanbul) kadar alanda yalnız bunlar döner, sonra eski fotoğraflar ve boyut geri gelir.
 // shortcut: 10 Ocak'tan sonra bu liste ve `poster` dalları silinebilir; silinene dek ilk boyamada bir an görünebilir.
 const POSTERS_END = Date.parse("2027-01-10T00:00:00+03:00");
 const POSTER_COMMON = {
+  lead: "AYBARİst AKADEMİ olarak;",
   highlight: "Maarif Modeli'ne ve açık uçlu yeni ortak yazılı sınav sistemine",
   rest: "tamamen hakim uzman öğretmenlerimizle yanınızdayız.",
 };
 const POSTERS: Slide[] = [
+  {
+    src: "/images/ortak-yazili-4-15-ocak.jpg",
+    alt: "Maarif Modeli ortak yazılılara birebir tam hazırlık! Tüm ortaokullar ve liseler için, 4-15 Ocak 2027. 5, 6, 7 ve 9, 10, 11. sınıflar, tüm dersler, birebir eğitim.",
+    poster: {
+      highlight: "4-15 Ocak 2027",
+      rest: "Maarif Modeli ortak yazılı sınavlarında başarı tesadüf değil! 5, 6, 7 ve 9, 10, 11. sınıf tüm derslerde, AYBARİst AKADEMİ bünyesindeki deneyimli öğretmenlerimizle birebir özel ders imkânı sunuyoruz.",
+      detail: "Eksiklerinizi hızla tamamlayın, yeni yıla yüksek notlarla girin!",
+    },
+  },
   {
     src: "/images/ortak-yazili-7-turkce.jpg",
     alt: "7. Sınıf Ülke Geneli Türkçe Ortak Yazılı Sınavına Hazır mısınız? Sınav Tarihi: 5 Ocak 2027, Salı. Bire Bir Özel Ders ve Sınav Hazırlığı.",
@@ -91,8 +101,8 @@ export default function HomeSloganSlider() {
             {slide.poster ? (
               <div className="brand-on-dark flex flex-1 flex-col items-center justify-center gap-3 px-4 py-5 text-center text-[15px] leading-relaxed text-white sm:px-8 sm:text-lg sm:leading-relaxed">
                 <p>
-                  <strong className="font-extrabold"><BrandText>AYBARİst AKADEMİ</BrandText> olarak;</strong>{" "}
-                  <strong className="font-extrabold text-amber-400">{slide.poster.highlight}</strong> {slide.poster.rest}
+                  {slide.poster.lead && <><strong className="font-extrabold"><BrandText>{slide.poster.lead}</BrandText></strong>{" "}</>}
+                  <strong className="font-extrabold text-amber-400">{slide.poster.highlight}</strong> <BrandText>{slide.poster.rest}</BrandText>
                 </p>
                 <p>{slide.poster.detail}</p>
                 <a
