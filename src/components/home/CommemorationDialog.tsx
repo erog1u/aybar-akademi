@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { assetPath } from "@/config/site";
 
 // Özel gün kutusu: günü gelince (İstanbul saati) ana sayfa açılınca oturum başına bir kez gösterilir.
-// Önizleme: adres sonuna ?10kasim ya da ?ogretmenler eklenir.
+// Önizleme: adres sonuna ?10kasim, ?ogretmenler ya da ?yilbasi eklenir.
 type Day = {
-  date: string; // AA-GG
+  /** Her yıl tekrarlanan gün (AA-GG); yalnız o yıla özel görselde boş bırakılır. */
+  date?: string;
   /** Yalnız o yıl için ek günler (YYYY-AA-GG). */
   extra?: string[];
   preview: string;
@@ -43,6 +44,17 @@ const DAYS: Day[] = [
     showTitle: false,
     seal: { left: "40.6%", top: "1%", width: "20.2%" },
   },
+  {
+    // Bahadır Bey 31.12.2026: yılbaşı görseli bir gün kalsın. Görselde 2027 yazdığı için her yıl tekrarlanmaz.
+    extra: ["2026-12-31", "2027-01-01"],
+    preview: "yilbasi",
+    img: "/images/yilbasi-2027.jpg",
+    alt: "Karlı sahil, yılbaşı süsleri ve havai fişekler. Üzerinde: 2027 yılının sağlık, mutluluk ve başarı getirmesini dileriz. Mutlu yıllar 2027.",
+    width: 864,
+    height: 1152,
+    title: "Mutlu yıllar 2027",
+    showTitle: false,
+  },
 ];
 
 const today = () =>
@@ -55,9 +67,9 @@ export default function CommemorationDialog() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const preview = DAYS.find((d) => q.has(d.preview));
-    const d = preview ?? DAYS.find((x) => today().endsWith(x.date) || !!x.extra?.includes(today()));
+    const d = preview ?? DAYS.find((x) => (!!x.date && today().endsWith(x.date)) || !!x.extra?.includes(today()));
     if (!d) return;
-    const key = `aybar-ozel-gun-${d.date}`;
+    const key = `aybar-ozel-gun-${d.preview}`;
     try {
       if (!preview && sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");

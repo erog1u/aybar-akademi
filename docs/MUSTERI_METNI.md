@@ -255,3 +255,4 @@ Bahadır Bey'in metni ve reklam ajansının (Digitalworks) REV1 belgesi birlikte
 - Aynı sayfada teklif formunun hemen üstünde hizmet sınırı bilgilendirmesi (5580 sayılı Kanun) zorunludur, kaldırılmaz.
 - Ana sayfa kayan alanına iki ortak yazılı sınav duyurusu eklendi (7. sınıf Türkçe 5 Ocak 2027, 9. sınıf Matematik 6 Ocak 2027); 9 Ocak 2027 sonuna kadar alanda yalnız bu ikisi döner, sonra eski görseller ve eski boyut kendiliğinden geri gelir. Afişteki bozuk logo `logo-seal.png` ile değiştirildi.
 - 22.12.2026: kayan alana üçüncü duyuru eklendi (Maarif Modeli ortak yazılılara birebir hazırlık, 4-15 Ocak 2027, 5-6-7 ve 9-10-11. sınıflar). Afişteki bozuk logo ve altındaki bozuk yazılı şerit gerçek logoyla kapatıldı. 9 Ocak 2027 sonunda üçü birlikte kalkar.
+- 31.12.2026: ana sayfa açılış kutusuna yılbaşı görseli (31 Aralık 2026 ve 1 Ocak 2027, İstanbul saati; oturum başına bir kez).
